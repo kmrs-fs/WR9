@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JArbSchG-SchutzCheck</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --navy: #1e3a5f;
+      --slate: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --teal: #0d9488;
+      --teal-bg: #ecfdf5;
+      --coral: #e11d48;
+      --coral-bg: #fff1f2;
+      --amber: #d97706;
+      --amber-bg: #fffbeb;
+      --blue-bg: #eff6ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Calibri, "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--slate);
+      line-height: 1.45;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 1.5px solid var(--border);
+      padding: 12px 18px;
+    }
+    .topbar-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .nav-back {
+      text-decoration: none;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.96rem;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+    .nav-back:hover { background: var(--bg); }
+    .title-main {
+      margin: 0;
+      font-size: 1.35rem;
+      color: var(--navy);
+      font-weight: 800;
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .counter {
+      background: var(--teal-bg);
+      color: #065f46;
+      border: 1px solid #99f6e4;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    button { font-family: inherit; cursor: pointer; }
+    .btn-primary {
+      background: var(--teal);
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      padding: 9px 18px;
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+    .btn-primary:hover { background: #0f766e; }
+    .btn-secondary {
+      background: #fff;
+      color: var(--slate);
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 14px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    .btn-secondary:hover { background: var(--bg); }
+
+    .wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
+    .banner {
+      display: none;
+      border-radius: 12px;
+      padding: 15px 18px;
+      margin-bottom: 18px;
+      font-weight: 600;
+      border: 1.5px solid;
+    }
+    .banner.show { display: block; }
+    .banner.ok { background: var(--teal-bg); border-color: var(--teal); color: #065f46; }
+    .banner.warn { background: var(--amber-bg); border-color: var(--amber); color: #92400e; }
+
+    .section-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 22px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    h2 {
+      margin: 0 0 4px;
+      font-size: 1.22rem;
+      color: var(--navy);
+    }
+    .sec-desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .hint-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .btn-hint {
+      background: var(--amber-bg);
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+    .btn-hint:hover { background: #fef3c7; }
+    .btn-hint:disabled { opacity: 0.55; cursor: not-allowed; }
+    .hint-box {
+      display: none;
+      margin-top: 8px;
+      background: var(--amber-bg);
+      border-left: 4px solid var(--amber);
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 0.91rem;
+      color: #78350f;
+    }
+    .hint-box.show { display: block; }
+
+    .targets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .target-box {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 11px;
+    }
+    .target-lbl {
+      font-weight: 800;
+      font-size: 0.94rem;
+      color: var(--navy);
+      margin-bottom: 7px;
+    }
+    .dropzone {
+      min-height: 48px;
+      border: 2px dashed var(--border);
+      border-radius: 8px;
+      background: #fff;
+      padding: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #94a3b8;
+    }
+    .dropzone.over { border-color: var(--teal); background: var(--teal-bg); }
+    .dropzone.has-chip { color: var(--slate); border-style: solid; }
+    .dropzone.correct {
+      border-color: var(--teal);
+      background: var(--teal-bg);
+      animation: pulseOk 0.45s ease;
+    }
+    .dropzone.wrong {
+      border-color: var(--coral);
+      background: var(--coral-bg);
+      animation: shake 0.35s ease;
+    }
+
+    .pool-box {
+      background: var(--bg);
+      border: 1.5px dashed var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .pool-label {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .pool {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      min-height: 46px;
+    }
+    .chip {
+      background: #fff;
+      border: 1.5px solid var(--navy);
+      color: var(--slate);
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      user-select: none;
+      touch-action: manipulation;
+      cursor: pointer;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
+    }
+    .chip.selected { background: var(--navy); color: #fff; }
+    .dropzone .chip {
+      width: 100%;
+      border-color: transparent;
+      box-shadow: none;
+      background: transparent;
+      padding: 3px 4px;
+    }
+
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(305px, 1fr));
+      gap: 16px;
+    }
+    .case-card {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .case-card.correct {
+      border-color: var(--teal);
+      background: var(--teal-bg);
+      animation: pulseOk 0.45s ease;
+    }
+    .case-card.wrong {
+      border-color: var(--coral);
+      background: var(--coral-bg);
+      animation: shake 0.35s ease;
+    }
+    .case-title {
+      font-weight: 800;
+      color: var(--navy);
+      font-size: 1.02rem;
+      margin-bottom: 6px;
+    }
+    .case-text { font-size: 0.95rem; margin: 0 0 12px; }
+    .step-lbl { font-size: 0.84rem; font-weight: 700; color: var(--muted); margin: 8px 0 5px; }
+    .verdict-row { display: flex; gap: 8px; }
+    .opt-btn {
+      flex: 1;
+      text-align: left;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--slate);
+    }
+    .opt-btn.center { text-align: center; }
+    .opt-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .reason-list { display: flex; flex-direction: column; gap: 6px; }
+    .case-fb { margin-top: 9px; font-size: 0.88rem; font-weight: 700; display: none; }
+    .case-fb.show { display: block; }
+    .case-fb.ok { color: #065f46; }
+    .case-fb.bad { color: #9f1239; }
+
+    /* Ampel Exit Ticket */
+    .ampel-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .ampel-btn {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      text-align: left;
+      color: var(--slate);
+    }
+    .ampel-btn.active-g { border-color: var(--teal); background: var(--teal-bg); }
+    .ampel-btn.active-y { border-color: var(--amber); background: var(--amber-bg); }
+    .ampel-btn.active-r { border-color: var(--coral); background: var(--coral-bg); }
+    .ampel-note {
+      display: none;
+      margin-top: 12px;
+      background: var(--blue-bg);
+      border-left: 4px solid var(--navy);
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    .ampel-note.show { display: block; }
+
+    .actions-bottom {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    @keyframes pulseOk { 0% { transform: scale(1); } 50% { transform: scale(1.015); } 100% { transform: scale(1); } }
+    @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <a class="nav-back" href="./index.html">← Übersicht</a>
+        <h1 class="title-main">JArbSchG-SchutzCheck</h1>
+      </div>
+      <div class="controls">
+        <span class="counter" id="progress-counter">0 von 14 beantwortet</span>
+        <button class="btn-secondary" id="btn-reset" type="button">Neu starten</button>
+        <button class="btn-primary" id="btn-check" type="button">Prüfen</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <div class="banner" id="result-banner"></div>
+
+    <section class="section-card">
+      <div class="sec-head">
+        <div>
+          <h2>Teil 1: Schutzgrenzen sicher zuordnen (8 Punkte)</h2>
+          <p class="sec-desc">Ordne die acht passenden Grenzwerte den Paragrafen zu. <strong>Achtung: Zwei Kärtchen enthalten typische Zahlen-Fallen</strong> und bleiben im Speicher liegen!</p>
+        </div>
+        <div class="hint-bar">
+          <button class="btn-hint" type="button" onclick="revealPoolHint(1)" id="pool-h1-btn">💡 Tipp 1: Altersgrenze und Pause</button>
+          <button class="btn-hint" type="button" onclick="revealPoolHint(2)" id="pool-h2-btn">💡 Tipp 2: Urlaub und Feiertage</button>
+        </div>
+      </div>
+      <div class="hint-box" id="pool-h1"><strong>Tipp 1:</strong> Ab 13 gilt nur für leichte Kinderarbeit, nicht als Jugendlicher! Und über sechs Stunden Arbeit sind deutlich mehr als 30 Minuten Pause vorgeschrieben.</div>
+      <div class="hint-box" id="pool-h2"><strong>Tipp 2:</strong> Merke dir beim Urlaub die Dreierstaffel 30 – 27 – 25 Werktage nach Alter zu Jahresbeginn und am 24. sowie 31. Dezember den Feierabend ab 14 Uhr.</div>
+
+      <div class="targets-grid" id="targets-grid"></div>
+
+      <div class="pool-box">
+        <div class="pool-label">Kärtchen-Speicher (8 richtige Werte und 2 Zahlen-Fallen — tippen oder ziehen):</div>
+        <div class="pool" id="chip-pool"></div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <div class="sec-head">
+        <div>
+          <h2>Teil 2: Sechs knifflige Praxis-Fälle prüfen (6 Punkte)</h2>
+          <p class="sec-desc">Wähle jeweils zuerst das Urteil und dann die passende gesetzliche Begründung. Ein Punkt zählt nur, wenn beide Teile stimmen.</p>
+        </div>
+      </div>
+      <div class="cases-grid" id="cases-grid"></div>
+    </section>
+
+    <section class="section-card">
+      <h2>Teil 3: Dein Ampel-Exit-Ticket für die Online-Vertiefung</h2>
+      <p class="sec-desc">Wie sicher beherrschst du die Grundlagen des JArbSchG vor dem Distanzunterricht nächste Woche?</p>
+      <div class="ampel-row">
+        <button class="ampel-btn" type="button" onclick="setAmpel('g', this)">🟢 Sicher: Ich finde jede Grenze schnell und kann Fälle begründen.</button>
+        <button class="ampel-btn" type="button" onclick="setAmpel('y', this)">🟡 Teilweise sicher: Bei Urlaub, Berufsschule oder Ausnahmen hakt es noch etwas.</button>
+        <button class="ampel-btn" type="button" onclick="setAmpel('r', this)">🔴 Noch unsicher: Ich brauche für nächste Woche noch die Tippkarten.</button>
+      </div>
+      <div class="ampel-note" id="ampel-note"></div>
+    </section>
+
+    <div class="actions-bottom">
+      <button class="btn-secondary" type="button" onclick="resetAll()">Alles zurücksetzen</button>
+      <button class="btn-primary" type="button" onclick="checkAll()">Ergebnisse jetzt prüfen</button>
+    </div>
+  </main>
+
+  <script>
+    const TARGETS = [
+      { id: "t_age", label: "§ 2 Jugendlicher" },
+      { id: "t_work", label: "§ 8 Arbeitszeit" },
+      { id: "t_pause", label: "§ 11 Pause über 6 Std." },
+      { id: "t_free", label: "§ 13 Tägliche Freizeit" },
+      { id: "t_night", label: "§ 14 Nachtruhe Grundregel" },
+      { id: "t_xmas", label: "§ 18 24. und 31. Dezember" },
+      { id: "t_vac", label: "§ 19 Urlaub (unter 16, 17, 18)" },
+      { id: "t_fine", label: "§ 58 Höchstbußgeld" }
+    ];
+
+    const CHIPS = [
+      { id: "j1", text: "15 bis unter 18 Jahre", target: "t_age" },
+      { id: "j2", text: "max. 8 Std. am Tag, 40 Std. pro Woche", target: "t_work" },
+      { id: "j3", text: "mindestens 60 Minuten Ruhepause", target: "t_pause" },
+      { id: "j4", text: "mind. 12 Std. ununterbrochen bis zum Start", target: "t_free" },
+      { id: "j5", text: "Arbeitszeit nur von 6 bis 20 Uhr", target: "t_night" },
+      { id: "j6", text: "ab 14 Uhr arbeitsfrei", target: "t_xmas" },
+      { id: "j7", text: "mind. 30, 27 oder 25 Werktage", target: "t_vac" },
+      { id: "j8", text: "bis zu 30.000 Euro Geldbuße", target: "t_fine" },
+      { id: "f1", text: "13 bis unter 18 Jahre", target: null },
+      { id: "f2", text: "mind. 30 Min. Pause bei 7 Std. Arbeit", target: null }
+    ];
+
+    const CASES = [
+      {
+        id: "f1",
+        title: "Fall 1: Zeitungen vor der Schule",
+        text: "Max' Cousine (14 Jahre) trägt vor dem Unterricht von 6:30 bis 7:30 Uhr leichte Prospekte aus. Ihre Eltern haben unterschrieben.",
+        correctVerdict: "verboten",
+        correctReason: 1,
+        reasons: [
+          "Erlaubt nach § 5 Abs. 3, weil es nur eine Stunde dauert und die Eltern einverstanden sind.",
+          "Verboten nach § 5 Abs. 3, weil Kinder nicht vor 8 Uhr und nicht vor dem Schulunterricht arbeiten dürfen.",
+          "Erlaubt nach § 14, weil 6:30 Uhr nach 6 Uhr liegt."
+        ],
+        tip1: "Lies § 5 Absatz 3 JArbSchG ganz bis zum Ende.",
+        tip2: "Achte auf die verbotenen Uhrzeiten (18 bis 8 Uhr) und den Schulunterricht."
+      },
+      {
+        id: "f2",
+        title: "Fall 2: Spätdienst im Restaurant",
+        text: "Eine 16-jährige Auszubildende im Gaststättengewerbe arbeitet von 14:00 bis 21:30 Uhr und erhält genau 60 Minuten geplante Pause.",
+        correctVerdict: "erlaubt",
+        correctReason: 0,
+        reasons: [
+          "Erlaubt nach § 14 Abs. 2: Über 16-Jährige dürfen in Gaststätten bis 22 Uhr beschäftigt werden; Arbeitszeit (6,5 Std.) und 60 Min. Pause passen.",
+          "Verboten nach § 14 Abs. 1, weil um 20 Uhr für alle Jugendlichen zwingend Schluss ist.",
+          "Verboten nach § 8, weil die Anwesenheit 7,5 Stunden dauert."
+        ],
+        tip1: "Schau in § 14 Absatz 2 JArbSchG nach Branchen-Ausnahmen.",
+        tip2: "Wie alt ist sie, in welcher Branche arbeitet sie und wie viel reine Arbeitszeit liegt nach Abzug der Pause vor?"
+      },
+      {
+        id: "f3",
+        title: "Fall 3: Versteckte Schichtzeit-Falle",
+        text: "Max (16 Jahre, Elektrotechnik-Azubi) arbeitet von 7:00 bis 10:00 Uhr, hat dann wegen Materialmangel von 10:00 bis 13:00 Uhr frei und arbeitet danach bis 18:00 Uhr weiter.",
+        correctVerdict: "verboten",
+        correctReason: 2,
+        reasons: [
+          "Erlaubt nach § 8, weil er insgesamt genau acht reine Arbeitsstunden hat.",
+          "Erlaubt nach § 11, weil drei Stunden Pause deutlich über 60 Minuten liegen.",
+          "Verboten nach § 12: Die Schichtzeit inklusive Pausen von 7:00 bis 18:00 Uhr beträgt 11 Stunden statt höchstens 10 Stunden."
+        ],
+        tip1: "Vergleiche § 8 Arbeitszeit mit § 12 Schichtzeit.",
+        tip2: "Zähle von 7:00 bis 18:00 Uhr alle Stunden inklusive der Pause zusammen."
+      },
+      {
+        id: "f4",
+        title: "Fall 4: Nach der Berufsschule noch in den Betrieb?",
+        text: "Lisa (15 Jahre) hat heute von 8:00 bis 13:00 Uhr Berufsschule (sechs Unterrichtsstunden zu je 45 Minuten). Danach soll sie von 14:00 bis 16:00 Uhr in den Betrieb kommen.",
+        correctVerdict: "verboten",
+        correctReason: 1,
+        reasons: [
+          "Erlaubt nach § 8, weil Schule und zwei Stunden Betrieb zusammen unter 8 Stunden liegen.",
+          "Verboten nach § 9 Abs. 1, weil an einem Berufsschultag mit mehr als fünf Unterrichtsstunden einmal pro Woche nach der Schule frei ist.",
+          "Erlaubt nach § 15, weil Lisa sonst keine 40 Wochenstunden erreicht."
+        ],
+        tip1: "Lies § 9 Absatz 1 JArbSchG zur Berufsschule genau.",
+        tip2: "Wie viele Unterrichtsstunden hatte Lisa heute in der Schule?"
+      },
+      {
+        id: "f5",
+        title: "Fall 5: Stichtag-Falle beim Urlaub",
+        text: "Max war am 01.01. genau 15 Jahre alt und wird im März 16 Jahre alt. Sein Betrieb gewährt ihm für dieses Kalenderjahr 27 Werktage Urlaub.",
+        correctVerdict: "verboten",
+        correctReason: 0,
+        reasons: [
+          "Verboten nach § 19 Abs. 2: Maßgeblich ist das Alter zu Jahresbeginn (15 = noch nicht 16), daher stehen ihm mindestens 30 Werktage zu.",
+          "Erlaubt nach § 19 Abs. 2, weil er ab März 16 Jahre alt ist.",
+          "Erlaubt, weil 25 Werktage der gesetzliche Mindesturlaub sind."
+        ],
+        tip1: "Lies § 19 Absatz 2 JArbSchG zum maßgeblichen Zeitpunkt.",
+        tip2: "Welches Alter zählt für das gesamte Urlaubsjahr — der März oder der Jahresbeginn?"
+      },
+      {
+        id: "f6",
+        title: "Fall 6: Fünf Wochen Ferienjob",
+        text: "Die 15-jährige Realschülerin Lisa möchte in den Sommerferien volle fünf Wochen lang in einer Bäckerei mithelfen, um Geld für den Führerschein zu sparen.",
+        correctVerdict: "verboten",
+        correctReason: 2,
+        reasons: [
+          "Erlaubt nach § 2, weil sie mit 15 schon als Jugendliche zählt.",
+          "Erlaubt in allen Sommerferien ohne Begrenzung, da keine Schule stattfindet.",
+          "Verboten nach § 5 Abs. 4: Vollzeitschulpflichtige Jugendliche ab 15 dürfen höchstens vier Wochen im Kalenderjahr in den Ferien jobben."
+        ],
+        tip1: "Prüfe § 5 Absatz 4 JArbSchG für vollzeitschulpflichtige Jugendliche.",
+        tip2: "Wie viele Wochen im gesamten Kalenderjahr sind für einen Ferienjob höchstens erlaubt?"
+      }
+    ];
+
+    let selectedChipId = null;
+    let hintsUsed = 0;
+    const placements = {};
+    const caseState = {};
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function renderAll() {
+      const tGrid = document.getElementById("targets-grid");
+      tGrid.innerHTML = "";
+      TARGETS.forEach(t => {
+        const box = document.createElement("div");
+        box.className = "target-box";
+        box.innerHTML = `<div class="target-lbl">${t.label}</div>`;
+        const dz = document.createElement("div");
+        dz.className = "dropzone";
+        dz.dataset.target = t.id;
+        dz.textContent = "hier ablegen";
+        dz.addEventListener("dragover", e => { e.preventDefault(); dz.classList.add("over"); });
+        dz.addEventListener("dragleave", () => dz.classList.remove("over"));
+        dz.addEventListener("drop", e => {
+          e.preventDefault();
+          dz.classList.remove("over");
+          const cid = e.dataTransfer.getData("text/plain");
+          if (cid) placeChip(cid, t.id);
+        });
+        dz.addEventListener("click", () => {
+          if (selectedChipId) {
+            placeChip(selectedChipId, t.id);
+          } else if (placements[t.id]) {
+            delete placements[t.id];
+            syncUI();
+          }
+        });
+        box.appendChild(dz);
+        tGrid.appendChild(box);
+      });
+
+      const poolEl = document.getElementById("chip-pool");
+      poolEl.innerHTML = "";
+      shuffle(CHIPS).forEach(ch => poolEl.appendChild(makeChipEl(ch)));
+
+      const cGrid = document.getElementById("cases-grid");
+      cGrid.innerHTML = "";
+      CASES.forEach(c => {
+        caseState[c.id] = { verdict: null, reason: null };
+        const card = document.createElement("article");
+        card.className = "case-card";
+        card.id = `card-${c.id}`;
+        card.innerHTML = `
+          <div>
+            <div class="case-title">${c.title}</div>
+            <p class="case-text">${c.text}</p>
+            <div class="step-lbl">1. Entscheidung:</div>
+            <div class="verdict-row">
+              <button class="opt-btn center" type="button" data-cid="${c.id}" data-verdict="erlaubt">Erlaubt</button>
+              <button class="opt-btn center" type="button" data-cid="${c.id}" data-verdict="verboten">Verboten</button>
+            </div>
+            <div class="step-lbl">2. Rechtsgrundlage und Begründung:</div>
+            <div class="reason-list">
+              ${c.reasons.map((rTxt, rIdx) => `<button class="opt-btn" type="button" data-cid="${c.id}" data-reason="${rIdx}">${rTxt}</button>`).join("")}
+            </div>
+            <div class="case-fb" id="fb-${c.id}"></div>
+          </div>
+          <div>
+            <div class="hint-bar">
+              <button class="btn-hint" type="button" id="h1-btn-${c.id}" onclick="revealCaseHint('${c.id}',1)">💡 Tipp 1: Paragraf</button>
+              <button class="btn-hint" type="button" id="h2-btn-${c.id}" onclick="revealCaseHint('${c.id}',2)">💡 Tipp 2: Prüffrage</button>
+            </div>
+            <div class="hint-box" id="h1-box-${c.id}">${c.tip1}</div>
+            <div class="hint-box" id="h2-box-${c.id}">${c.tip2}</div>
+          </div>
+        `;
+        cGrid.appendChild(card);
+      });
+
+      document.querySelectorAll("[data-verdict]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const cid = btn.dataset.cid;
+          caseState[cid].verdict = btn.dataset.verdict;
+          btn.parentElement.querySelectorAll(".opt-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          clearCaseValidation(cid);
+          updateCounter();
+        });
+      });
+
+      document.querySelectorAll("[data-reason]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const cid = btn.dataset.cid;
+          caseState[cid].reason = Number(btn.dataset.reason);
+          btn.parentElement.querySelectorAll(".opt-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          clearCaseValidation(cid);
+          updateCounter();
+        });
+      });
+
+      syncUI();
+    }
+
+    function makeChipEl(ch) {
+      const el = document.createElement("div");
+      el.className = "chip";
+      el.textContent = ch.text;
+      el.dataset.id = ch.id;
+      el.draggable = true;
+      el.addEventListener("dragstart", e => e.dataTransfer.setData("text/plain", ch.id));
+      el.addEventListener("click", e => {
+        e.stopPropagation();
+        const currentTarget = Object.keys(placements).find(k => placements[k] === ch.id);
+        if (currentTarget && !selectedChipId) {
+          delete placements[currentTarget];
+          syncUI();
+          return;
+        }
+        selectedChipId = (selectedChipId === ch.id) ? null : ch.id;
+        syncUI();
+      });
+      return el;
+    }
+
+    function placeChip(chipId, targetId) {
+      Object.keys(placements).forEach(k => {
+        if (placements[k] === chipId) delete placements[k];
+      });
+      placements[targetId] = chipId;
+      selectedChipId = null;
+      syncUI();
+    }
+
+    function syncUI() {
+      const poolEl = document.getElementById("chip-pool");
+      const allChips = {};
+      document.querySelectorAll(".chip").forEach(el => { allChips[el.dataset.id] = el; });
+
+      document.querySelectorAll(".dropzone").forEach(dz => {
+        dz.classList.remove("correct", "wrong", "has-chip");
+        const tid = dz.dataset.target;
+        const cid = placements[tid];
+        if (cid && allChips[cid]) {
+          dz.textContent = "";
+          dz.appendChild(allChips[cid]);
+          dz.classList.add("has-chip");
+        } else {
+          dz.textContent = "hier ablegen";
+        }
+      });
+
+      const placedSet = new Set(Object.values(placements));
+      CHIPS.forEach(ch => {
+        const el = allChips[ch.id];
+        if (!el) return;
+        el.classList.toggle("selected", selectedChipId === ch.id);
+        if (!placedSet.has(ch.id) && el.parentElement !== poolEl) {
+          poolEl.appendChild(el);
+        }
+      });
+
+      updateCounter();
+    }
+
+    function clearCaseValidation(cid) {
+      document.getElementById(`card-${cid}`).classList.remove("correct", "wrong");
+      const fb = document.getElementById(`fb-${cid}`);
+      fb.className = "case-fb";
+      fb.textContent = "";
+    }
+
+    function updateCounter() {
+      const placedCount = Object.keys(placements).length;
+      const doneCases = CASES.filter(c => caseState[c.id].verdict !== null && caseState[c.id].reason !== null).length;
+      document.getElementById("progress-counter").textContent = `${placedCount + doneCases} von 14 beantwortet`;
+    }
+
+    function revealPoolHint(n) {
+      const box = document.getElementById(`pool-h${n}`);
+      if (!box.classList.contains("show")) {
+        box.classList.add("show");
+        hintsUsed++;
+      }
+      document.getElementById(`pool-h${n}-btn`).disabled = true;
+    }
+
+    function revealCaseHint(cid, n) {
+      const box = document.getElementById(`h${n}-box-${cid}`);
+      if (!box.classList.contains("show")) {
+        box.classList.add("show");
+        hintsUsed++;
+      }
+      document.getElementById(`h${n}-btn-${cid}`).disabled = true;
+    }
+
+    function setAmpel(color, btn) {
+      document.querySelectorAll(".ampel-btn").forEach(b => b.classList.remove("active-g", "active-y", "active-r"));
+      btn.classList.add(`active-${color}`);
+      const note = document.getElementById("ampel-note");
+      note.classList.add("show");
+      if (color === "g") {
+        note.textContent = "Super! Nächste Woche im Distanzunterricht geht es direkt an gefährliche Arbeiten, Akkordverbot und ein großes Digitales Mystery.";
+      } else if (color === "y") {
+        note.textContent = "Kein Problem — lege dir für den Distanzunterricht nächste Woche dein Sicherungsblatt Jugendarbeitsschutz direkt neben das iPad.";
+      } else {
+        note.textContent = "Wichtiges Signal! Wiederhole mit deinem Sicherungsblatt zuerst §§ 2, 8, 11, 14 und 19 JArbSchG und nutze nächste Woche direkt Tipp 1 und Tipp 2.";
+      }
+    }
+
+    function checkAll() {
+      let score = 0;
+      const chipMap = Object.fromEntries(CHIPS.map(c => [c.id, c]));
+
+      document.querySelectorAll(".dropzone").forEach(dz => {
+        dz.classList.remove("correct", "wrong");
+        const tid = dz.dataset.target;
+        const cid = placements[tid];
+        if (cid && chipMap[cid] && chipMap[cid].target === tid) {
+          dz.classList.add("correct");
+          score++;
+        } else {
+          dz.classList.add("wrong");
+        }
+      });
+
+      CASES.forEach(c => {
+        const st = caseState[c.id];
+        const card = document.getElementById(`card-${c.id}`);
+        const fb = document.getElementById(`fb-${c.id}`);
+        card.classList.remove("correct", "wrong");
+        if (st.verdict === c.correctVerdict && st.reason === c.correctReason) {
+          card.classList.add("correct");
+          fb.className = "case-fb show ok";
+          fb.textContent = "✓ Beides richtig gelöst!";
+          score++;
+        } else {
+          card.classList.add("wrong");
+          fb.className = "case-fb show bad";
+          fb.textContent = "✗ Prüfe Entscheidung oder Paragraf noch einmal (nutze bei Bedarf Tipp 1 oder 2).";
+        }
+      });
+
+      const banner = document.getElementById("result-banner");
+      banner.className = "banner show " + (score >= 11 ? "ok" : "warn");
+      banner.textContent = `Ergebnis: ${score} von 14 Punkten richtig (genutzte Hilfen: ${hintsUsed}). ` +
+        (score >= 12 ? "Stark — deine JArbSchG-Basis für nächste Woche sitzt!" : "Nutze bei den roten Feldern Tipp 1 und Tipp 2 und prüfe die kniffligen Fallen erneut.");
+
+      try {
+        localStorage.setItem("wr_jarb_score", `${score} / 14 Punkte`);
+      } catch (e) {}
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function resetAll() {
+      selectedChipId = null;
+      hintsUsed = 0;
+      Object.keys(placements).forEach(k => delete placements[k]);
+      document.getElementById("result-banner").className = "banner";
+      document.getElementById("pool-h1").classList.remove("show");
+      document.getElementById("pool-h2").classList.remove("show");
+      document.getElementById("pool-h1-btn").disabled = false;
+      document.getElementById("pool-h2-btn").disabled = false;
+      document.querySelectorAll(".ampel-btn").forEach(b => b.classList.remove("active-g", "active-y", "active-r"));
+      document.getElementById("ampel-note").classList.remove("show");
+      renderAll();
+    }
+
+    document.getElementById("btn-check").addEventListener("click", checkAll);
+    document.getElementById("btn-reset").addEventListener("click", resetAll);
+    renderAll();
+  </script>
+</body>
+</html>

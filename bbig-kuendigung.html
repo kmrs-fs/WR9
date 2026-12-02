@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BBiG-Kündigungs-Check</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --navy: #1e3a5f;
+      --slate: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --teal: #0d9488;
+      --teal-bg: #ecfdf5;
+      --coral: #e11d48;
+      --coral-bg: #fff1f2;
+      --amber: #d97706;
+      --amber-bg: #fffbeb;
+      --blue-bg: #eff6ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Calibri, "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--slate);
+      line-height: 1.45;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 1.5px solid var(--border);
+      padding: 12px 18px;
+    }
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .nav-back {
+      text-decoration: none;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.96rem;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+    .nav-back:hover { background: var(--bg); }
+    .title-main {
+      margin: 0;
+      font-size: 1.35rem;
+      color: var(--navy);
+      font-weight: 800;
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .counter {
+      background: var(--blue-bg);
+      color: var(--navy);
+      border: 1px solid #bfdbfe;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      padding: 9px 18px;
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+    .btn-primary:hover { background: #152b47; }
+    .btn-secondary {
+      background: #fff;
+      color: var(--slate);
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 14px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    .btn-secondary:hover { background: var(--bg); }
+
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
+    .banner {
+      display: none;
+      border-radius: 12px;
+      padding: 15px 18px;
+      margin-bottom: 18px;
+      font-weight: 600;
+      border: 1.5px solid;
+    }
+    .banner.show { display: block; }
+    .banner.ok { background: var(--teal-bg); border-color: var(--teal); color: #065f46; }
+    .banner.warn { background: var(--amber-bg); border-color: var(--amber); color: #92400e; }
+
+    .section-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 22px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    h2 {
+      margin: 0 0 4px;
+      font-size: 1.22rem;
+      color: var(--navy);
+    }
+    .sec-desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* Hints */
+    .hint-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .btn-hint {
+      background: var(--amber-bg);
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+    .btn-hint:hover { background: #fef3c7; }
+    .btn-hint:disabled { opacity: 0.55; cursor: not-allowed; }
+    .hint-box {
+      display: none;
+      margin-top: 8px;
+      background: var(--amber-bg);
+      border-left: 4px solid var(--amber);
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 0.91rem;
+      color: #78350f;
+    }
+    .hint-box.show { display: block; }
+
+    /* Dropzone categories */
+    .cats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .cat-box {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .cat-title {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--navy);
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--border);
+    }
+    .dropzone {
+      min-height: 54px;
+      border: 2px dashed var(--border);
+      border-radius: 9px;
+      background: #fff;
+      padding: 6px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #94a3b8;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .dropzone.over { border-color: var(--navy); background: var(--blue-bg); }
+    .dropzone.has-chip { color: var(--slate); border-style: solid; }
+    .dropzone.correct {
+      border-color: var(--teal);
+      background: var(--teal-bg);
+      animation: pulseOk 0.45s ease;
+    }
+    .dropzone.wrong {
+      border-color: var(--coral);
+      background: var(--coral-bg);
+      animation: shake 0.35s ease;
+    }
+
+    .pool-box {
+      background: var(--bg);
+      border: 1.5px dashed var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .pool-label {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .pool {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      min-height: 48px;
+    }
+    .chip {
+      background: #fff;
+      border: 1.5px solid var(--navy);
+      color: var(--slate);
+      border-radius: 8px;
+      padding: 7px 11px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      user-select: none;
+      touch-action: manipulation;
+      cursor: pointer;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
+      transition: transform 0.1s, border-color 0.15s, background 0.15s;
+    }
+    .chip.selected {
+      background: var(--navy);
+      color: #fff;
+      transform: scale(1.03);
+    }
+    .dropzone .chip {
+      width: 100%;
+      border-color: transparent;
+      box-shadow: none;
+      background: transparent;
+      padding: 3px 4px;
+    }
+
+    /* Cases */
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .case-card {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .case-card.correct {
+      border-color: var(--teal);
+      background: var(--teal-bg);
+      animation: pulseOk 0.45s ease;
+    }
+    .case-card.wrong {
+      border-color: var(--coral);
+      background: var(--coral-bg);
+      animation: shake 0.35s ease;
+    }
+    .case-title {
+      font-weight: 800;
+      color: var(--navy);
+      font-size: 1.02rem;
+      margin-bottom: 6px;
+    }
+    .case-text {
+      font-size: 0.95rem;
+      margin: 0 0 12px;
+    }
+    .step-lbl {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 8px 0 5px;
+    }
+    .verdict-row {
+      display: flex;
+      gap: 8px;
+    }
+    .opt-btn {
+      flex: 1;
+      text-align: left;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--slate);
+    }
+    .opt-btn.center { text-align: center; }
+    .opt-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+    .reason-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .case-fb {
+      margin-top: 9px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: none;
+    }
+    .case-fb.show { display: block; }
+    .case-fb.ok { color: #065f46; }
+    .case-fb.bad { color: #9f1239; }
+
+    .actions-bottom {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    @keyframes pulseOk {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.015); }
+      100% { transform: scale(1); }
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <a class="nav-back" href="./index.html">← Übersicht</a>
+        <h1 class="title-main">BBiG-Kündigungs-Check</h1>
+      </div>
+      <div class="controls">
+        <span class="counter" id="progress-counter">0 von 14 beantwortet</span>
+        <button class="btn-secondary" id="btn-reset" type="button">Neu starten</button>
+        <button class="btn-primary" id="btn-check" type="button">Prüfen</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <div class="banner" id="result-banner"></div>
+
+    <section class="section-card">
+      <div class="sec-head">
+        <div>
+          <h2>Teil 1: Merkmale sicher zuordnen (8 Punkte)</h2>
+          <p class="sec-desc">Ziehe die Kärtchen in die passenden Felder oder klicke zuerst ein Kärtchen und dann das Zielfeld an. <strong>Achtung: Zwei Kärtchen sind falsche Fallen</strong> und bleiben im Speicher liegen!</p>
+        </div>
+        <div class="hint-bar">
+          <button class="btn-hint" type="button" onclick="revealPoolHint(1)" id="pool-h1-btn">💡 Tipp 1: Fallen erkennen</button>
+          <button class="btn-hint" type="button" onclick="revealPoolHint(2)" id="pool-h2-btn">💡 Tipp 2: Schlüsselwörter</button>
+        </div>
+      </div>
+      <div class="hint-box" id="pool-h1"><strong>Tipp 1:</strong> Überlege genau: Wann genügt eine WhatsApp oder E-Mail, und wer darf nach der Probezeit überhaupt ordentlich kündigen? Falsche Behauptungen gehören in kein Feld.</div>
+      <div class="hint-box" id="pool-h2"><strong>Tipp 2:</strong> Achte auf § 21 BBiG bei regulärer Beendigung (Ablauf oder bestandene Prüfung) sowie auf 4 Wochen Frist vs. 2 Wochen Ausschlussfrist in § 22 BBiG.</div>
+
+      <div class="cats-grid" id="cats-grid"></div>
+
+      <div class="pool-box">
+        <div class="pool-label">Kärtchen-Speicher (8 richtige Merkmale und 2 falsche Fallen — tippen oder ziehen):</div>
+        <div class="pool" id="chip-pool"></div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <div class="sec-head">
+        <div>
+          <h2>Teil 2: Sechs knifflige Rechtsfälle prüfen (6 Punkte)</h2>
+          <p class="sec-desc">Wähle bei jedem Fall zuerst das richtige <strong>Urteil</strong> und danach die exakte <strong>Begründung mit Paragraf</strong>. Ein Punkt zählt nur, wenn beide Teile stimmen.</p>
+        </div>
+      </div>
+      <div class="cases-grid" id="cases-grid"></div>
+    </section>
+
+    <div class="actions-bottom">
+      <button class="btn-secondary" type="button" onclick="resetAll()">Alles zurücksetzen</button>
+      <button class="btn-primary" type="button" onclick="checkAll()">Ergebnisse jetzt prüfen</button>
+    </div>
+  </main>
+
+  <script>
+    const CATEGORIES = [
+      { id: "reg", title: "Reguläre Beendigung (§ 21 BBiG)" },
+      { id: "prob", title: "In der Probezeit (§ 22 Abs. 1)" },
+      { id: "ord", title: "Ordentlich nach Probezeit (§ 22 Abs. 2 Nr. 2)" },
+      { id: "aus", title: "Außerordentlich nach Probezeit (§ 22 Abs. 2 Nr. 1)" }
+    ];
+
+    const CHIPS = [
+      { id: "c1", text: "Endet mit Ablauf der Ausbildungszeit oder bestandener Prüfung", target: "reg" },
+      { id: "c2", text: "Bei Nichtbestehen Verlängerung auf Verlangen bis zu einem Jahr", target: "reg" },
+      { id: "c3", text: "Beide Seiten jederzeit schriftlich ohne Frist und ohne Grund", target: "prob" },
+      { id: "c4", text: "Mindestens ein und höchstens vier Monate zu Beginn (§ 20)", target: "prob" },
+      { id: "c5", text: "Nur für Azubis mit 4 Wochen Frist bei Berufswechsel oder Aufgabe", target: "ord" },
+      { id: "c6", text: "Schriftform und Angabe der Kündigungsgründe zwingend nötig", target: "ord" },
+      { id: "c7", text: "Beide Seiten fristlos, aber nur aus einem wichtigen Grund", target: "aus" },
+      { id: "c8", text: "Unwirksam, wenn Grund länger als zwei Wochen bekannt ist", target: "aus" },
+      { id: "trap1", text: "Kündigung per WhatsApp oder E-Mail reicht aus", target: null },
+      { id: "trap2", text: "Betrieb darf nach Probezeit mit 4 Wochen ordentlich kündigen", target: null }
+    ];
+
+    const CASES = [
+      {
+        id: "k1",
+        title: "Fall 1: Wechsel in denselben Beruf",
+        text: "Max (8 Monate in der Ausbildung zum Elektroniker) will schriftlich mit 4 Wochen Frist kündigen, um bei einer anderen Firma als Elektroniker weiterzumachen, weil dort seine Freunde arbeiten.",
+        correctVerdict: "unwirksam",
+        correctReason: 1,
+        reasons: [
+          "Wirksam nach § 22 Abs. 2, weil vier Wochen Frist eingehalten wurden.",
+          "Unwirksam nach § 22 Abs. 2 Nr. 2, weil ein bloßer Betriebswechsel ohne Berufswechsel oder Aufgabe kein Grund ist.",
+          "Unwirksam nach § 21 Abs. 1, weil der Vertrag erst nach drei Jahren enden darf."
+        ],
+        tip1: "Lies § 22 Absatz 2 Nummer 2 BBiG Wort für Wort nach.",
+        tip2: "Wechselt Max seinen Ausbildungsberuf oder nur den Ausbildungsbetrieb?"
+      },
+      {
+        id: "k2",
+        title: "Fall 2: Späte Reaktion auf Diebstahl",
+        text: "Am 03.05. bemerkt die Ausbilderin sicher, dass ein Azubi hochwertiges Werkzeug gestohlen hat. Erst am 20.05. übergibt der Chef eine schriftliche fristlose Kündigung wegen Diebstahls.",
+        correctVerdict: "unwirksam",
+        correctReason: 0,
+        reasons: [
+          "Unwirksam nach § 22 Abs. 4, weil der Grund länger als zwei Wochen bekannt war.",
+          "Wirksam nach § 22 Abs. 2 Nr. 1, weil Diebstahl immer ein wichtiger Grund ist.",
+          "Unwirksam nach § 22 Abs. 2, weil auch bei Diebstahl vier Wochen Frist gelten."
+        ],
+        tip1: "Prüfe § 22 Absatz 4 BBiG zur Ausschlussfrist.",
+        tip2: "Wie viele Tage liegen zwischen dem 03.05. und dem 20.05.?"
+      },
+      {
+        id: "k3",
+        title: "Fall 3: Prüfung nicht bestanden",
+        text: "Lisa besteht ihre Abschlussprüfung leider nicht. Sie möchte die Ausbildung aber unbedingt beenden und verlangt sofort von ihrem Betrieb die Verlängerung bis zur Wiederholungsprüfung in acht Monaten.",
+        correctVerdict: "wirksam",
+        correctReason: 2,
+        reasons: [
+          "Unwirksam, denn mit dem regulären Vertragsdatum endet das Verhältnis automatisch.",
+          "Nur möglich, wenn der Chef freiwillig einen komplett neuen Vertrag abschließt.",
+          "Rechtens nach § 21 Abs. 3: Auf Verlangen der Azubine verlängert sich das Verhältnis bis zur Wiederholungsprüfung, höchstens um ein Jahr."
+        ],
+        tip1: "Schau in § 21 Absatz 3 BBiG nach.",
+        tip2: "Verlängert sich der Vertrag automatisch oder auf Verlangen, und wo liegt die Höchstgrenze?"
+      },
+      {
+        id: "k4",
+        title: "Fall 4: E-Mail am letzten Tag der Probezeit",
+        text: "Am letzten Tag seiner dreimonatigen Probezeit schickt ein Azubi seiner Chefin um 18:00 Uhr eine höfliche E-Mail mit der Kündigung zum selben Abend.",
+        correctVerdict: "unwirksam",
+        correctReason: 1,
+        reasons: [
+          "Wirksam nach § 22 Abs. 1, weil in der Probezeit keinerlei Regeln gelten.",
+          "Unwirksam nach § 22 Abs. 3, weil jede Kündigung schriftlich auf Papier mit Unterschrift erfolgen muss.",
+          "Unwirksam, weil in der Probezeit mindestens 14 Tage Frist gelten."
+        ],
+        tip1: "Prüfe neben § 22 Absatz 1 auch § 22 Absatz 3 BBiG.",
+        tip2: "Gilt die Pflicht zur Schriftform auch während der Probezeit?"
+      },
+      {
+        id: "k5",
+        title: "Fall 5: Echter Berufswechsel nach 10 Monaten",
+        text: "Nach 10 Monaten überreicht Lisa ihrem Ausbilder ein unterschriebenes Papier-Schreiben. Sie kündigt mit vier Wochen Frist und begründet schriftlich, dass sie eine Ausbildung zur Physiotherapeutin beginnt.",
+        correctVerdict: "wirksam",
+        correctReason: 0,
+        reasons: [
+          "Wirksam nach § 22 Abs. 2 Nr. 2 und Abs. 3: Schriftform, Grundangabe Berufswechsel und 4 Wochen Frist sind erfüllt.",
+          "Unwirksam, weil nach der Probezeit gar keine ordentliche Kündigung mehr möglich ist.",
+          "Unwirksam, weil sie eine Frist von drei Monaten einhalten müsste."
+        ],
+        tip1: "Prüfe alle Voraussetzungen in § 22 Absatz 2 Nummer 2 und Absatz 3 BBiG.",
+        tip2: "Sind Papierform, Unterschrift, Vier-Wochen-Frist und ein gesetzlicher Grund erfüllt?"
+      },
+      {
+        id: "k6",
+        title: "Fall 6: Vorzeitiges Bestehen der Prüfung",
+        text: "Max' Vertrag läuft laut Urkunde bis 31.08. Weil seine Leistungen stark sind, besteht er die Abschlussprüfung bereits am 14.06. Der Chef verlangt, dass Max trotzdem bis 31.08. als Azubi arbeitet.",
+        correctVerdict: "unwirksam",
+        correctReason: 2,
+        reasons: [
+          "Zulässig, weil das Datum im Vertrag Vorrang hat.",
+          "Zulässig, solange Max nicht selbst eine Kündigung schreibt.",
+          "Unzulässig nach § 21 Abs. 2: Besteht man vorzeitig, endet das Ausbildungsverhältnis sofort mit Bekanntgabe des Ergebnisses."
+        ],
+        tip1: "Lies § 21 Absatz 2 BBiG nach.",
+        tip2: "Endet die Ausbildung erst am 31.08. oder schon bei Bekanntgabe des bestandenen Ergebnisses?"
+      }
+    ];
+
+    let selectedChipId = null;
+    let hintsUsed = 0;
+    const placements = {}; // slotId -> chipId
+    const caseState = {};  // caseId -> { verdict: null, reason: null, t1: false, t2: false }
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function renderAll() {
+      // Categories
+      const catsEl = document.getElementById("cats-grid");
+      catsEl.innerHTML = "";
+      CATEGORIES.forEach(cat => {
+        const box = document.createElement("div");
+        box.className = "cat-box";
+        box.innerHTML = `<div class="cat-title">${cat.title}</div>`;
+        for (let s = 1; s <= 2; s++) {
+          const slotId = `${cat.id}_${s}`;
+          const dz = document.createElement("div");
+          dz.className = "dropzone";
+          dz.dataset.slot = slotId;
+          dz.dataset.cat = cat.id;
+          dz.textContent = "hier ablegen";
+          dz.addEventListener("dragover", e => { e.preventDefault(); dz.classList.add("over"); });
+          dz.addEventListener("dragleave", () => dz.classList.remove("over"));
+          dz.addEventListener("drop", e => {
+            e.preventDefault();
+            dz.classList.remove("over");
+            const cid = e.dataTransfer.getData("text/plain");
+            if (cid) placeChip(cid, slotId);
+          });
+          dz.addEventListener("click", () => {
+            if (selectedChipId) {
+              placeChip(selectedChipId, slotId);
+            } else if (placements[slotId]) {
+              delete placements[slotId];
+              syncUI();
+            }
+          });
+          box.appendChild(dz);
+        }
+        catsEl.appendChild(box);
+      });
+
+      // Shuffled Chips
+      const poolEl = document.getElementById("chip-pool");
+      poolEl.innerHTML = "";
+      shuffle(CHIPS).forEach(ch => {
+        poolEl.appendChild(makeChipEl(ch));
+      });
+
+      // Cases
+      const casesEl = document.getElementById("cases-grid");
+      casesEl.innerHTML = "";
+      CASES.forEach(c => {
+        caseState[c.id] = { verdict: null, reason: null, t1: false, t2: false };
+        const card = document.createElement("article");
+        card.className = "case-card";
+        card.id = `card-${c.id}`;
+        card.innerHTML = `
+          <div>
+            <div class="case-title">${c.title}</div>
+            <p class="case-text">${c.text}</p>
+            <div class="step-lbl">1. Entscheidung:</div>
+            <div class="verdict-row">
+              <button class="opt-btn center" type="button" data-cid="${c.id}" data-verdict="wirksam">Wirksam oder zulässig</button>
+              <button class="opt-btn center" type="button" data-cid="${c.id}" data-verdict="unwirksam">Unwirksam oder unzulässig</button>
+            </div>
+            <div class="step-lbl">2. Rechtsgrundlage und Begründung:</div>
+            <div class="reason-list">
+              ${c.reasons.map((rTxt, rIdx) => `<button class="opt-btn" type="button" data-cid="${c.id}" data-reason="${rIdx}">${rTxt}</button>`).join("")}
+            </div>
+            <div class="case-fb" id="fb-${c.id}"></div>
+          </div>
+          <div>
+            <div class="hint-bar">
+              <button class="btn-hint" type="button" id="h1-btn-${c.id}" onclick="revealCaseHint('${c.id}',1)">💡 Tipp 1: Paragraf</button>
+              <button class="btn-hint" type="button" id="h2-btn-${c.id}" onclick="revealCaseHint('${c.id}',2)">💡 Tipp 2: Prüffrage</button>
+            </div>
+            <div class="hint-box" id="h1-box-${c.id}">${c.tip1}</div>
+            <div class="hint-box" id="h2-box-${c.id}">${c.tip2}</div>
+          </div>
+        `;
+        casesEl.appendChild(card);
+      });
+
+      document.querySelectorAll("[data-verdict]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const cid = btn.dataset.cid;
+          caseState[cid].verdict = btn.dataset.verdict;
+          btn.parentElement.querySelectorAll(".opt-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          clearCaseValidation(cid);
+          updateCounter();
+        });
+      });
+
+      document.querySelectorAll("[data-reason]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const cid = btn.dataset.cid;
+          caseState[cid].reason = Number(btn.dataset.reason);
+          btn.parentElement.querySelectorAll(".opt-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          clearCaseValidation(cid);
+          updateCounter();
+        });
+      });
+
+      syncUI();
+    }
+
+    function makeChipEl(ch) {
+      const el = document.createElement("div");
+      el.className = "chip";
+      el.textContent = ch.text;
+      el.dataset.id = ch.id;
+      el.draggable = true;
+      el.addEventListener("dragstart", e => {
+        e.dataTransfer.setData("text/plain", ch.id);
+      });
+      el.addEventListener("click", e => {
+        e.stopPropagation();
+        const currentSlot = Object.keys(placements).find(k => placements[k] === ch.id);
+        if (currentSlot && !selectedChipId) {
+          delete placements[currentSlot];
+          syncUI();
+          return;
+        }
+        selectedChipId = (selectedChipId === ch.id) ? null : ch.id;
+        syncUI();
+      });
+      return el;
+    }
+
+    function placeChip(chipId, slotId) {
+      Object.keys(placements).forEach(k => {
+        if (placements[k] === chipId) delete placements[k];
+      });
+      placements[slotId] = chipId;
+      selectedChipId = null;
+      syncUI();
+    }
+
+    function syncUI() {
+      const poolEl = document.getElementById("chip-pool");
+      const allChips = {};
+      document.querySelectorAll(".chip").forEach(el => { allChips[el.dataset.id] = el; });
+
+      document.querySelectorAll(".dropzone").forEach(dz => {
+        dz.classList.remove("correct", "wrong", "has-chip");
+        const slotId = dz.dataset.slot;
+        const cid = placements[slotId];
+        if (cid && allChips[cid]) {
+          dz.textContent = "";
+          dz.appendChild(allChips[cid]);
+          dz.classList.add("has-chip");
+        } else {
+          dz.textContent = "hier ablegen";
+        }
+      });
+
+      const placedSet = new Set(Object.values(placements));
+      CHIPS.forEach(ch => {
+        const el = allChips[ch.id];
+        if (!el) return;
+        el.classList.toggle("selected", selectedChipId === ch.id);
+        if (!placedSet.has(ch.id) && el.parentElement !== poolEl) {
+          poolEl.appendChild(el);
+        }
+      });
+
+      updateCounter();
+    }
+
+    function clearCaseValidation(cid) {
+      const card = document.getElementById(`card-${cid}`);
+      const fb = document.getElementById(`fb-${cid}`);
+      card.classList.remove("correct", "wrong");
+      fb.className = "case-fb";
+      fb.textContent = "";
+    }
+
+    function updateCounter() {
+      const placedCount = Object.keys(placements).length;
+      const doneCases = CASES.filter(c => caseState[c.id].verdict !== null && caseState[c.id].reason !== null).length;
+      document.getElementById("progress-counter").textContent = `${placedCount + doneCases} von 14 beantwortet`;
+    }
+
+    function revealPoolHint(n) {
+      const box = document.getElementById(`pool-h${n}`);
+      if (!box.classList.contains("show")) {
+        box.classList.add("show");
+        hintsUsed++;
+      }
+      document.getElementById(`pool-h${n}-btn`).disabled = true;
+    }
+
+    function revealCaseHint(cid, n) {
+      const box = document.getElementById(`h${n}-box-${cid}`);
+      if (!box.classList.contains("show")) {
+        box.classList.add("show");
+        hintsUsed++;
+      }
+      document.getElementById(`h${n}-btn-${cid}`).disabled = true;
+    }
+
+    function checkAll() {
+      let score = 0;
+      const chipMap = Object.fromEntries(CHIPS.map(c => [c.id, c]));
+
+      document.querySelectorAll(".dropzone").forEach(dz => {
+        dz.classList.remove("correct", "wrong");
+        const slotId = dz.dataset.slot;
+        const catId = dz.dataset.cat;
+        const cid = placements[slotId];
+        if (cid && chipMap[cid] && chipMap[cid].target === catId) {
+          dz.classList.add("correct");
+          score++;
+        } else {
+          dz.classList.add("wrong");
+        }
+      });
+
+      CASES.forEach(c => {
+        const st = caseState[c.id];
+        const card = document.getElementById(`card-${c.id}`);
+        const fb = document.getElementById(`fb-${c.id}`);
+        card.classList.remove("correct", "wrong");
+        if (st.verdict === c.correctVerdict && st.reason === c.correctReason) {
+          card.classList.add("correct");
+          fb.className = "case-fb show ok";
+          fb.textContent = "✓ Beides richtig gelöst!";
+          score++;
+        } else {
+          card.classList.add("wrong");
+          fb.className = "case-fb show bad";
+          fb.textContent = "✗ Prüfe Entscheidung oder Paragraf noch einmal (nutze bei Bedarf Tipp 1 oder 2).";
+        }
+      });
+
+      const banner = document.getElementById("result-banner");
+      banner.className = "banner show " + (score >= 11 ? "ok" : "warn");
+      banner.textContent = `Ergebnis: ${score} von 14 Punkten richtig (genutzte Hilfen: ${hintsUsed}). ` +
+        (score >= 12 ? "Stark gelöst — du bist fit für den Kündigungsteil!" : "Schau dir die rot markierten Felder mit Tipp 1 und Tipp 2 noch einmal genau an.");
+
+      try {
+        localStorage.setItem("wr_bbig_score", `${score} / 14 Punkte`);
+      } catch (e) {}
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function resetAll() {
+      selectedChipId = null;
+      hintsUsed = 0;
+      Object.keys(placements).forEach(k => delete placements[k]);
+      document.getElementById("result-banner").className = "banner";
+      document.getElementById("pool-h1").classList.remove("show");
+      document.getElementById("pool-h2").classList.remove("show");
+      document.getElementById("pool-h1-btn").disabled = false;
+      document.getElementById("pool-h2-btn").disabled = false;
+      renderAll();
+    }
+
+    document.getElementById("btn-check").addEventListener("click", checkAll);
+    document.getElementById("btn-reset").addEventListener("click", resetAll);
+    renderAll();
+  </script>
+</body>
+</html>

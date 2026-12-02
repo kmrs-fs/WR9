@@ -1,84 +1,210 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bildungswege nach der Realschule</title>
-  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ausbildung und Jugendarbeitsschutz – Lernchecks</title>
   <style>
-    .app-card {
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --navy: #1e3a5f;
+      --slate: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --teal: #0d9488;
+      --teal-bg: #f0fdfa;
+      --coral: #e11d48;
+      --coral-bg: #fff1f2;
+      --amber: #d97706;
+      --amber-bg: #fffbeb;
     }
-    .app-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.12);
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Calibri, "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--slate);
+      line-height: 1.5;
     }
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 18px 48px;
+    }
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--navy);
+      border-radius: 14px;
+      padding: 24px 26px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.75rem;
+      color: var(--navy);
+    }
+    .lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.05);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+    }
+    .card-1 { border-top: 5px solid var(--amber); }
+    .card-2 { border-top: 5px solid var(--teal); }
+    .tag {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .tag-1 { background: var(--amber-bg); color: var(--amber); border: 1px solid #fcd34d; }
+    .tag-2 { background: var(--teal-bg); color: var(--teal); border: 1px solid #99f6e4; }
+    h2 {
+      margin: 0 0 8px;
+      font-size: 1.32rem;
+      color: var(--navy);
+    }
+    p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+    ul {
+      margin: 0 0 18px;
+      padding-left: 18px;
+      color: var(--slate);
+      font-size: 0.94rem;
+    }
+    li { margin-bottom: 4px; }
+    .score-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .score-val { color: var(--navy); }
+    .btn {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.02rem;
+      padding: 12px 16px;
+      border-radius: 10px;
+      color: #ffffff;
+      background: var(--navy);
+      transition: background 0.15s ease;
+    }
+    .btn:hover { background: #162c49; }
+    .btn-1 { background: var(--amber); }
+    .btn-1:hover { background: #b45309; }
+    .btn-2 { background: var(--teal); }
+    .btn-2:hover { background: #0f766e; }
+    .tips-box {
+      margin-top: 24px;
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .tips-box strong { color: var(--navy); }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-center py-10 px-4 font-sans antialiased">
-
-  <main class="max-w-4xl w-full mx-auto">
-
-    <!-- Kopfbereich -->
-    <header class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8 mb-8 text-center">
-      <h1 class="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">
-        Bildungswege nach der Realschule
-      </h1>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Ausbildung und Jugendarbeitsschutz – Lernchecks</h1>
+      <p class="lead">Prüfe dein Wissen zuerst ohne Sicherungsblatt. Wenn du bei einem Fall feststeckst, kannst du direkt in der Aufgabe gestufte Hilfen anklicken.</p>
     </header>
 
-    <!-- Zwei interaktive Stationen -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-
-      <!-- Karte 1: Bildungsbaum -->
-      <a href="bildungsbaum_webapp.html" class="app-card group block bg-white rounded-2xl shadow-sm border border-slate-200 hover:border-emerald-400 p-6 md:p-7 flex flex-col justify-between">
+    <div class="grid">
+      <article class="card card-1">
         <div>
-          <div class="flex items-center justify-between mb-5">
-            <span class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 text-2xl border border-emerald-200">
-              🌳
-            </span>
-            <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-slate-100 text-slate-600">
-              Schritt 1
-            </span>
-          </div>
-          <h2 class="text-xl font-bold text-slate-900 group-hover:text-emerald-700 transition-colors mb-2">
-            Bildungswege-Zuordnung
-          </h2>
-          <p class="text-slate-600 text-sm leading-relaxed mb-6">
-            Welche Wege stehen nach dem Abschluss offen? Ordne alle beruflichen und schulischen Stationen im interaktiven Bildungsbaum zu.
-          </p>
+          <span class="tag tag-1">Check 1 • §§ 21 und 22 BBiG</span>
+          <h2>BBiG-Kündigungs-Check</h2>
+          <p>Ordne die Merkmale der Beendigung und Kündigung zu, erkenne eingebaute Rechtsirrtümer und löse sechs anspruchsvolle Fälle rund um Max und Lisa.</p>
+          <ul>
+            <li>Drag-and-Drop mit zwei versteckten Störkarten</li>
+            <li>Sechs zweistufige Fallprüfungen mit Begründung</li>
+            <li>Zweistufige Klick-Hilfen bei jeder Aufgabe</li>
+          </ul>
         </div>
-        <div class="inline-flex items-center justify-center w-full py-3 px-4 rounded-xl bg-emerald-600 group-hover:bg-emerald-700 text-white font-semibold text-sm transition-colors">
-          Zuordnung starten →
-        </div>
-      </a>
-
-      <!-- Karte 2: Realschul-Anschluss-Check -->
-      <a href="realschul_anschluss_check.html" class="app-card group block bg-white rounded-2xl shadow-sm border border-slate-200 hover:border-blue-400 p-6 md:p-7 flex flex-col justify-between">
         <div>
-          <div class="flex items-center justify-between mb-5">
-            <span class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-blue-50 text-blue-700 text-2xl border border-blue-200">
-              🧭
-            </span>
-            <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-slate-100 text-slate-600">
-              Schritt 2
-            </span>
+          <div class="score-pill">
+            <span>Letztes Ergebnis:</span>
+            <span class="score-val" id="score-bbig">Noch nicht geprüft</span>
           </div>
-          <h2 class="text-xl font-bold text-slate-900 group-hover:text-blue-700 transition-colors mb-2">
-            Realschul-Anschluss-Check
-          </h2>
-          <p class="text-slate-600 text-sm leading-relaxed mb-6">
-            Hilf zuerst Max und Lisa bei ihrer Entscheidung und finde danach im Selbstcheck heraus, welcher Anschluss am besten zu dir passt.
-          </p>
+          <a class="btn btn-1" href="./bbig-kuendigung.html">Check 1 starten ➔</a>
         </div>
-        <div class="inline-flex items-center justify-center w-full py-3 px-4 rounded-xl bg-blue-600 group-hover:bg-blue-700 text-white font-semibold text-sm transition-colors">
-          Check starten →
-        </div>
-      </a>
+      </article>
 
+      <article class="card card-2">
+        <div>
+          <span class="tag tag-2">Check 2 • JArbSchG</span>
+          <h2>JArbSchG-SchutzCheck</h2>
+          <p>Teste die wichtigsten Schutzgrenzen zu Alter, Pause, Schichtzeit, Nachtruhe und Urlaub und löse knifflige Alltagskonflikte aus Betrieb und Ferienjob.</p>
+          <ul>
+            <li>Grenzwerte zuordnen inklusive zweier Zahlen-Fallen</li>
+            <li>Sechs knifflige Fälle inklusive Schichtzeit und Stichtag</li>
+            <li>Abschließendes Ampel-Feedback für die Weiterarbeit</li>
+          </ul>
+        </div>
+        <div>
+          <div class="score-pill">
+            <span>Letztes Ergebnis:</span>
+            <span class="score-val" id="score-jarb">Noch nicht geprüft</span>
+          </div>
+          <a class="btn btn-2" href="./jarbschg-schutzcheck.html">Check 2 starten ➔</a>
+        </div>
+      </article>
     </div>
 
-  </main>
+    <div class="tips-box">
+      <strong>So funktioniert es:</strong> Jeder Check vergibt maximal <strong>14 Punkte</strong> (8 Punkte für die Zuordnung, 6 Punkte für die Rechtsfälle — ein Punkt zählt nur, wenn sowohl Entscheidung als auch Begründung stimmen). Öffne <em>Tipp 1</em> oder <em>Tipp 2</em> nur dann, wenn du wirklich Hilfe brauchst.
+    </div>
+  </div>
 
+  <script>
+    (function () {
+      try {
+        const s1 = localStorage.getItem("wr_bbig_score");
+        const s2 = localStorage.getItem("wr_jarb_score");
+        if (s1) document.getElementById("score-bbig").textContent = s1;
+        if (s2) document.getElementById("score-jarb").textContent = s2;
+      } catch (e) {}
+    })();
+  </script>
 </body>
 </html>
-
