@@ -73,6 +73,7 @@
     }
     .card-1 { border-top: 5px solid var(--amber); }
     .card-2 { border-top: 5px solid var(--teal); }
+    .card-3 { border-top: 5px solid var(--navy); }
     .tag {
       display: inline-block;
       font-size: 0.82rem;
@@ -83,6 +84,7 @@
     }
     .tag-1 { background: var(--amber-bg); color: var(--amber); border: 1px solid #fcd34d; }
     .tag-2 { background: var(--teal-bg); color: var(--teal); border: 1px solid #99f6e4; }
+    .tag-3 { background: #eff6ff; color: var(--navy); border: 1px solid #bfdbfe; }
     h2 {
       margin: 0 0 8px;
       font-size: 1.32rem;
@@ -150,6 +152,26 @@
     </header>
 
     <div class="grid">
+      <article class="card card-3">
+        <div>
+          <span class="tag tag-3">Distanzstunde • 4 Blöcke à 20 Min.</span>
+          <h2>Rundum-Wiederholung</h2>
+          <p>Wiederhole alle bisherigen Themen in vier freischaltbaren Blöcken mit Zuordnungen, Lückentexten und Fallanalysen rund um Max und Lisa.</p>
+          <ul>
+            <li>Block 1 bis 4: Bildungswege, Bewerbung, BBiG und JArbSchG</li>
+            <li>Freischaltung per Codewort aus der Videokonferenz</li>
+            <li>1-Klick-Ergebniskarte (.png) für den Schulmanager</li>
+          </ul>
+        </div>
+        <div>
+          <div class="score-pill">
+            <span>Erledigte Blöcke:</span>
+            <span class="score-val" id="score-distanz">0 / 4 Blöcke</span>
+          </div>
+          <a class="btn" href="./wiederholung-distanz.html">Wiederholung starten ➔</a>
+        </div>
+      </article>
+
       <article class="card card-1">
         <div>
           <span class="tag tag-1">Check 1 • §§ 21 und 22 BBiG</span>
@@ -203,6 +225,11 @@
         const s2 = localStorage.getItem("wr_jarb_score");
         if (s1) document.getElementById("score-bbig").textContent = s1;
         if (s2) document.getElementById("score-jarb").textContent = s2;
+        const d = JSON.parse(localStorage.getItem("wr9c_distanz_wiederholung_v3") || "null");
+        if (d && d.blocks) {
+          const done = Object.values(d.blocks).filter(b => b.exported).length;
+          document.getElementById("score-distanz").textContent = done + " / 4 Blöcke";
+        }
       } catch (e) {}
     })();
   </script>

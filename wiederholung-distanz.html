@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beruf &amp; Recht – Trainingszentrum</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --ink: #0f172a;
+    --muted: #64748b;
+    --primary: #1d4ed8;
+    --primary-dark: #1e3a8a;
+    --ok: #15803d;
+    --ok-bg: #dcfce7;
+    --bad: #b91c1c;
+    --bad-bg: #fee2e2;
+    --border: #cbd5e1;
+    --radius: 16px;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Calibri, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+  }
+
+  header {
+    background: linear-gradient(135deg, #0f172a, #1d4ed8);
+    color: #fff;
+    padding: 18px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.2);
+  }
+
+  header h1 { margin: 0; font-size: 1.4rem; }
+
+  .name-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+  .name-bar input {
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.4);
+    font-size: 0.95rem;
+    min-width: 220px;
+    font-family: inherit;
+  }
+
+  .pill {
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+
+  .layout {
+    max-width: 1140px;
+    margin: 22px auto;
+    padding: 0 16px 40px;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+  @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
+
+  .sidebar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+  }
+
+  .sidebar h2 {
+    margin: 0 0 12px;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--muted);
+  }
+
+  .block-nav {
+    width: 100%;
+    text-align: left;
+    background: #f8fafc;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .block-nav.active { border-color: var(--primary); background: #eff6ff; }
+  .block-nav.unlocked { border-left: 6px solid var(--primary); }
+  .block-nav.done { border-color: var(--ok); background: #f0fdf4; border-left: 6px solid var(--ok); }
+
+  .block-badge {
+    width: 34px; height: 34px; border-radius: 10px; background: #e2e8f0;
+    display: grid; place-items: center; font-weight: 800; flex-shrink: 0;
+  }
+  .block-nav.done .block-badge { background: var(--ok); color: #fff; }
+  .block-nav.active .block-badge { background: var(--primary); color: #fff; }
+  .block-nav strong { display: block; font-size: 0.95rem; }
+  .block-nav small { color: var(--muted); font-size: 0.82rem; }
+
+  .main-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+  }
+
+  .lock-screen {
+    text-align: center;
+    padding: 36px 20px;
+    background: #f8fafc;
+    border: 2px dashed var(--border);
+    border-radius: 14px;
+  }
+  .lock-screen input {
+    padding: 11px 14px; border-radius: 10px; border: 2px solid var(--border);
+    font-size: 1.05rem; text-transform: uppercase; letter-spacing: 2px;
+    width: 200px; text-align: center; font-weight: 700; margin-right: 8px;
+  }
+
+  .btn {
+    background: var(--primary); color: #fff; border: none; border-radius: 10px;
+    padding: 11px 18px; font-size: 0.98rem; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .btn:hover { background: var(--primary-dark); }
+  .btn-ok { background: var(--ok); }
+  .btn-ok:hover { background: #166534; }
+
+  .block-header {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; border-bottom: 2px solid #e2e8f0; padding-bottom: 12px; margin-bottom: 18px;
+  }
+  .block-header h2 { margin: 0; font-size: 1.3rem; }
+
+  .timer-pill {
+    background: #fef3c7; color: #92400e; border: 1px solid #fcd34d;
+    padding: 6px 14px; border-radius: 999px; font-weight: 800; font-variant-numeric: tabular-nums;
+  }
+
+  .part-box {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 18px;
+    background: #fcfdff;
+  }
+  .part-title {
+    margin: 0 0 12px;
+    font-size: 1.08rem;
+    color: var(--primary-dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .match-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .match-table tr { border-bottom: 1px solid #e2e8f0; }
+  .match-table tr:last-child { border-bottom: none; }
+  .match-table td { padding: 10px 8px; vertical-align: middle; }
+  .match-table select {
+    width: 100%;
+    min-width: 210px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 2px solid var(--border);
+    font-family: inherit;
+    font-size: 0.94rem;
+    background: #fff;
+  }
+  .match-table select.correct { border-color: var(--ok); background: var(--ok-bg); font-weight: 700; }
+  .match-table select.wrong { border-color: var(--bad); background: var(--bad-bg); }
+
+  .cloze-text {
+    font-size: 1.02rem;
+    line-height: 2.1;
+  }
+  .cloze-text select {
+    padding: 4px 8px;
+    border-radius: 8px;
+    border: 2px solid var(--border);
+    font-family: inherit;
+    font-size: 0.96rem;
+    background: #fff;
+    margin: 0 2px;
+  }
+  .cloze-text select.correct { border-color: var(--ok); background: var(--ok-bg); font-weight: 700; }
+  .cloze-text select.wrong { border-color: var(--bad); background: var(--bad-bg); }
+
+  .case-info {
+    background: #eff6ff;
+    border-left: 5px solid var(--primary);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    font-size: 0.97rem;
+  }
+
+  .case-q {
+    margin: 12px 0 6px;
+    font-weight: 700;
+  }
+
+  textarea {
+    width: 100%;
+    min-height: 92px;
+    padding: 11px;
+    border-radius: 10px;
+    border: 2px solid var(--border);
+    font-family: inherit;
+    font-size: 0.96rem;
+    resize: vertical;
+  }
+
+  .feedback {
+    margin-top: 10px; padding: 10px 14px; border-radius: 10px; font-size: 0.94rem; display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--ok-bg); color: #14532d; border: 1px solid #86efac; }
+  .feedback.bad { background: var(--bad-bg); color: #7f1d1d; border: 1px solid #fca5a5; }
+
+  .submit-bar {
+    margin-top: 18px; padding-top: 16px; border-top: 2px solid #e2e8f0;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .hint { font-size: 0.88rem; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Beruf &amp; Recht – Trainingszentrum</h1>
+  <div class="name-bar">
+    <input type="text" id="student-name" placeholder="Dein Vor- und Nachname">
+    <div class="pill" id="overall-progress">0 / 4 Blöcke erledigt</div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h2>Auftrags-Blöcke (je 20 Min.)</h2>
+    <div id="nav-list"></div>
+    <p class="hint" style="margin-top:14px;">
+      <strong>Ablauf pro Block:</strong><br>
+      1. Namen oben eintragen.<br>
+      2. Block per Codewort freischalten.<br>
+      3. Teil A (Zuordnung), Teil B (Lückentext) prüfen und Teil C (Fallanalyse) ausführlich schreiben.<br>
+      4. Ergebniskarte (.png) herunterladen und im Schulmanager hochladen.
+    </p>
+  </aside>
+
+  <main class="main-card" id="main-area"></main>
+</div>
+
+<script>
+(function() {
+  const STORAGE_KEY = 'wr9c_distanz_wiederholung_v3';
+
+  const BLOCKS = [
+    {
+      id: 1,
+      code: 'WEGE',
+      short: 'Block 1',
+      title: 'Arbeitslosigkeit und Bildungswege',
+      partATitle: 'Teil A: 6 Fälle fachlich zuordnen',
+      matchOptions: [
+        'Duale Berufsausbildung',
+        'Fachoberschule',
+        'Berufsfachschule',
+        'Strukturelle Arbeitslosigkeit',
+        'Saisonale Arbeitslosigkeit',
+        'Konjunkturelle Arbeitslosigkeit'
+      ],
+      matches: [
+        { text: '1. Lisa erlernt nach der Realschule einen Beruf im Ausbildungsbetrieb und besucht zusätzlich die Berufsschule.', answer: 'Duale Berufsausbildung' },
+        { text: '2. Max möchte nach der Realschule in zwei Jahren die Fachhochschulreife erwerben, um an einer Hochschule zu studieren.', answer: 'Fachoberschule' },
+        { text: '3. Ein Bauarbeiter ist jedes Jahr im Januar und Februar wegen Frost ohne Beschäftigung.', answer: 'Saisonale Arbeitslosigkeit' },
+        { text: '4. Durch neue Roboter und Digitalisierung fallen in einer Fabrik dauerhaft Arbeitsplätze für ungelernte Helfer weg.', answer: 'Strukturelle Arbeitslosigkeit' },
+        { text: '5. Wegen einer allgemeinen Wirtschaftskrise gehen die Aufträge zurück und viele Betriebe entlassen Personal.', answer: 'Konjunkturelle Arbeitslosigkeit' },
+        { text: '6. Eine Schülerin erlernt einen schulischen Ausbildungsberuf wie Kinderpflegerin in Vollzeit an einer eigenen Schule.', answer: 'Berufsfachschule' }
+      ],
+      partBTitle: 'Teil B: Fachbegriffe im Zusammenhang sichern',
+      clozeOptions: ['Arbeitslosigkeit', 'Einkommen', 'Steuereinnahmen', 'Fachhochschulreife', 'Qualifikation', 'Berufsschule'],
+      clozeParts: [
+        'Längere ', { gap: 0, answer: 'Arbeitslosigkeit' },
+        ' hat nicht nur Folgen für den Einzelnen, wie ein deutlich geringeres ', { gap: 1, answer: 'Einkommen' },
+        ', sondern belastet auch den Staat durch sinkende ', { gap: 2, answer: 'Steuereinnahmen' },
+        '. Eine gute schulische und berufliche ', { gap: 3, answer: 'Qualifikation' },
+        ' senkt das Risiko deutlich. In der dualen Ausbildung wechseln sich Betrieb und ', { gap: 4, answer: 'Berufsschule' },
+        ' ab; an der Fachoberschule erreicht man dagegen die ', { gap: 5, answer: 'Fachhochschulreife' }, '.'
+      ],
+      partCTitle: 'Teil C: Fallanalyse zu Max und Lisa',
+      caseInfo: '<strong>Ausgangsfall:</strong> Max’ Onkel verliert seine Stelle als Kassierer, weil der Supermarkt dauerhaft auf Selbstbedienungskassen umstellt. Gleichzeitig steht Lisa nach der 10. Klasse vor der Entscheidung zwischen einer dualen Berufsausbildung und der Fachoberschule.',
+      caseQ1: 'C1. Ordne die Arbeitslosigkeit von Max’ Onkel einer Ursache zu und nenne je zwei persönliche sowie zwei gesellschaftliche Folgen von Arbeitslosigkeit.',
+      caseQ2: 'C2. Vergleiche für Lisa die duale Berufsausbildung und die Fachoberschule anhand von zwei Kriterien (z. B. Dauer, Abschluss, Vergütung, Praxisanteil) und gib eine begründete Empfehlung.',
+      caseQ3: 'C3. Formuliere zwei konkrete Tipps, wie Jugendliche schon während der Realschule ihr Risiko für spätere Arbeitslosigkeit aktiv verringern können.'
+    },
+    {
+      id: 2,
+      code: 'PROFI',
+      short: 'Block 2',
+      title: 'Anforderungsprofile und Bewerbung',
+      partATitle: 'Teil A: Kompetenzen und Bewerbungsschritte zuordnen',
+      matchOptions: [
+        'Fachliche Kompetenz',
+        'Persönliche Kompetenz',
+        'Soziale Kompetenz',
+        'Stellenausschreibung',
+        'Vorauswahl der Unterlagen',
+        'Vorstellungsgespräch'
+      ],
+      matches: [
+        { text: '1. Sicherer Umgang mit Tabellenkalkulation und Bildbearbeitungsprogrammen.', answer: 'Fachliche Kompetenz' },
+        { text: '2. Zuverlässigkeit, Pünktlichkeit und sorgfältiges Arbeiten auch unter Zeitdruck.', answer: 'Persönliche Kompetenz' },
+        { text: '3. Konfliktfähigkeit, Hilfsbereitschaft im Team und freundlicher Umgang mit Kunden.', answer: 'Soziale Kompetenz' },
+        { text: '4. Das Unternehmen veröffentlicht online die gesuchten Aufgaben und Anforderungen für eine freie Stelle.', answer: 'Stellenausschreibung' },
+        { text: '5. Die Personalabteilung prüft Anschreiben, Lebenslauf und Zeugnisse auf Vollständigkeit und Eignung.', answer: 'Vorauswahl der Unterlagen' },
+        { text: '6. Bewerber und Unternehmen lernen sich persönlich kennen und klären offene Fragen zur Ausbildung.', answer: 'Vorstellungsgespräch' }
+      ],
+      partBTitle: 'Teil B: Bewerbungsverfahren aus Unternehmenssicht',
+      clozeOptions: ['Anforderungsprofil', 'Lebenslauf', 'Anschreiben', 'Zeugnisse', 'Personalabteilung', 'Eignung'],
+      clozeParts: [
+        'Bevor ein Betrieb eine Stelle ausschreibt, erstellt die ', { gap: 0, answer: 'Personalabteilung' },
+        ' ein genaues ', { gap: 1, answer: 'Anforderungsprofil' },
+        '. Eine vollständige Bewerbungsmappe besteht aus einem individuellen ', { gap: 2, answer: 'Anschreiben' },
+        ', einem übersichtlichen tabellarischen ', { gap: 3, answer: 'Lebenslauf' },
+        ' und Kopien der wichtigsten ', { gap: 4, answer: 'Zeugnisse' },
+        '. Im Auswahlverfahren prüft das Unternehmen die fachliche und persönliche ', { gap: 5, answer: 'Eignung' }, ' der Bewerber.'
+      ],
+      partCTitle: 'Teil C: Stellenanzeige und Bewerbungscheck',
+      caseInfo: '<strong>Stellenanzeige (Auszug):</strong> <em>„Ausbildung in der Mediengestaltung: Wir erwarten gute Deutsch- und Englischkenntnisse, Grundkenntnisse in Grafikprogrammen, Pünktlichkeit, Kreativität, Teamgeist und freundlichen Kundenkontakt.“</em><br><strong>Situation:</strong> Max bewirbt sich, erhält aber nach dem Gespräch eine Absage. Sein Anschreiben hatte Rechtschreibfehler, er nutzte ein Urlaubsfoto und konnte im Gespräch nicht sagen, was die Firma überhaupt herstellt.',
+      caseQ1: 'C1. Ordne alle sechs Anforderungen aus der Stellenanzeige jeweils den fachlichen, persönlichen und sozialen Kompetenzen zu.',
+      caseQ2: 'C2. Erkläre aus Unternehmenssicht, warum Max eine Absage bekam, und formuliere drei konkrete Verbesserungstipps für seine nächste Bewerbung.',
+      caseQ3: 'C3. Schreibe für Max eine überzeugende Antwort (3 bis 4 Sätze) auf die typische Frage im Vorstellungsgespräch: „Warum möchten Sie gerade in unserem Betrieb eine Ausbildung machen?“'
+    },
+    {
+      id: 3,
+      code: 'BBIG',
+      short: 'Block 3',
+      title: 'Berufsausbildungsvertrag und Kündigung',
+      partATitle: 'Teil A: 6 Rechtsaussagen nach dem BBiG prüfen',
+      matchOptions: ['Richtig', 'Falsch'],
+      matches: [
+        { text: '1. Die Probezeit in der Berufsausbildung muss mindestens 1 Monat und darf höchstens 4 Monate betragen.', answer: 'Richtig' },
+        { text: '2. Während der Probezeit kann nur der Betrieb kündigen, der Auszubildende aber nicht.', answer: 'Falsch' },
+        { text: '3. Eine Kündigung des Berufsausbildungsvertrags muss immer schriftlich erfolgen.', answer: 'Richtig' },
+        { text: '4. Der Ausbildende muss die erforderlichen Ausbildungsmittel kostenlos zur Verfügung stellen.', answer: 'Richtig' },
+        { text: '5. Nach der Probezeit darf der Betrieb dem Auszubildenden jederzeit ohne Grund mit 4 Wochen Frist kündigen.', answer: 'Falsch' },
+        { text: '6. Das Führen des Ausbildungsnachweises (Berichtsheft) gehört zu den Pflichten des Auszubildenden.', answer: 'Richtig' }
+      ],
+      partBTitle: 'Teil B: Rechte, Pflichten und Kündigung sichern',
+      clozeOptions: ['schriftlich', 'Probezeit', 'Vergütung', 'Berufsschule', 'vier Wochen', 'wichtigen Grund'],
+      clozeParts: [
+        'Der Ausbildende zahlt eine angemessene ', { gap: 0, answer: 'Vergütung' },
+        ' und stellt den Jugendlichen für die ', { gap: 1, answer: 'Berufsschule' },
+        ' frei. Während der ', { gap: 2, answer: 'Probezeit' },
+        ' ist eine Kündigung jederzeit fristlos möglich, muss aber immer ', { gap: 3, answer: 'schriftlich' },
+        ' erfolgen. Nach der Probezeit kann der Auszubildende ordentlich mit einer Frist von ', { gap: 4, answer: 'vier Wochen' },
+        ' kündigen, wenn er den Beruf aufgibt oder wechselt. Der Betrieb darf nach der Probezeit nur noch aus einem ', { gap: 5, answer: 'wichtigen Grund' }, ' fristlos kündigen.'
+      ],
+      partCTitle: 'Teil C: Zwei Rechtsfälle für Max und Lisa',
+      caseInfo: '<strong>Fall A:</strong> Max ist im 2. Monat seiner Probezeit und merkt, dass der Beruf nicht zu ihm passt. Sein Chef behauptet, Max müsse 4 Wochen Kündigungsfrist einhalten und einen wichtigen Grund angeben.<br><strong>Fall B:</strong> Lisa ist im 2. Ausbildungsjahr (nach der Probezeit). Sie möchte kündigen, weil ein anderer Betrieb für genau denselben Ausbildungsberuf 150 € mehr Vergütung bietet.',
+      caseQ1: 'C1. Prüfe Fall A (Max in der Probezeit): Hat der Chef recht? Begründe deine Antwort genau mit den Regeln des BBiG.',
+      caseQ2: 'C2. Prüfe Fall B (Lisa nach der Probezeit): Darf Lisa hier ordentlich kündigen? Begründe deine Entscheidung und nenne eine legale Möglichkeit, wie sie den Vertrag dennoch beenden könnte.',
+      caseQ3: 'C3. Nenne je zwei Pflichten des Auszubildenden und zwei Pflichten des Ausbildenden und erkläre an einem Beispiel, was bei dauerhafter Pflichtverletzung passieren kann.'
+    },
+    {
+      id: 4,
+      code: 'SCHUTZ',
+      short: 'Block 4',
+      title: 'Jugendarbeitsschutzgesetz',
+      partATitle: 'Teil A: 6 Praxisfälle nach dem JArbSchG prüfen',
+      matchOptions: ['Erlaubt', 'Verboten'],
+      matches: [
+        { text: '1. Der 15-jährige Max arbeitet von Montag bis Freitag jeweils 8 Stunden (insgesamt 40 Stunden pro Woche).', answer: 'Erlaubt' },
+        { text: '2. Die 16-jährige Lisa arbeitet 7 Stunden am Tag und bekommt insgesamt nur 30 Minuten Pause.', answer: 'Verboten' },
+        { text: '3. Der 15-jährige Max erhält laut Ausbildungsvertrag 30 Werktage Jahresurlaub.', answer: 'Erlaubt' },
+        { text: '4. Der 15-jährige Max soll in einer Kfz-Werkstatt regulär bis 21:30 Uhr abends arbeiten.', answer: 'Verboten' },
+        { text: '5. Die 16-jährige Lisa arbeitet 5 Stunden am Tag und erhält eine Ruhepause von 30 Minuten.', answer: 'Erlaubt' },
+        { text: '6. Der 15-jährige Max bekommt im Kalenderjahr nur 25 Werktage gesetzlichen Urlaub.', answer: 'Verboten' }
+      ],
+      partBTitle: 'Teil B: Schutzregeln für Jugendliche sichern',
+      clozeOptions: ['8 Stunden', '40 Stunden', '30 Minuten', '60 Minuten', '20:00 Uhr', '30 Werktage'],
+      clozeParts: [
+        'Jugendliche dürfen grundsätzlich höchstens ', { gap: 0, answer: '8 Stunden' },
+        ' täglich und ', { gap: 1, answer: '40 Stunden' },
+        ' wöchentlich arbeiten. Bei mehr als 4,5 bis 6 Stunden Arbeit stehen ihnen mindestens ', { gap: 2, answer: '30 Minuten' },
+        ' Pause zu, bei mehr als 6 Stunden mindestens ', { gap: 3, answer: '60 Minuten' },
+        '. Die Beschäftigung ist in der Regel nur zwischen 6:00 Uhr und ', { gap: 4, answer: '20:00 Uhr' },
+        ' zulässig. Wer zu Beginn des Kalenderjahres noch nicht 16 Jahre alt ist, hat Anspruch auf mindestens ', { gap: 5, answer: '30 Werktage' }, ' Urlaub.'
+      ],
+      partCTitle: 'Teil C: Dienstplan-Prüfung für den 15-jährigen Max',
+      caseInfo: '<strong>Wochenplan des 15-jährigen Max (Kfz-Ausbildung):</strong><br>• Montag bis Donnerstag: 07:00 bis 16:30 Uhr mit jeweils 30 Minuten Pause (= 9 Stunden reine Arbeitszeit pro Tag)<br>• Freitag: Spätschicht von 13:00 bis 21:30 Uhr mit 60 Minuten Pause<br>• Vertraglicher Jahresurlaub: 25 Werktage',
+      caseQ1: 'C1. Finde alle vier Verstöße gegen das Jugendarbeitsschutzgesetz in diesem Plan (Arbeitszeit, Pause, Nachtruhe, Urlaub) und korrigiere jeden Punkt mit dem richtigen gesetzlichen Wert.',
+      caseQ2: 'C2. Erkläre in 2 bis 3 Sätzen, warum der Gesetzgeber Jugendliche unter 18 Jahren durch strengere Regeln schützt als Erwachsene.',
+      caseQ3: 'C3. Erstelle für den 15-jährigen Max einen gesetzeskonformen Arbeitszeit- und Urlaubsvorschlag (Uhrzeit von–bis, Pausenlänge, Wochenstunden und Urlaubstage).'
+    }
+  ];
+
+  let state = loadState();
+  let activeId = state.activeId || 1;
+  let timers = {};
+
+  function loadState() {
+    try {
+      const s = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (s && s.blocks) return s;
+    } catch (e) {}
+    return {
+      name: '',
+      activeId: 1,
+      blocks: {
+        1: { unlocked: false, match: {}, cloze: {}, checked: false, scoreA: 0, scoreB: 0, text1: '', text2: '', text3: '', exported: false, remaining: 1200 },
+        2: { unlocked: false, match: {}, cloze: {}, checked: false, scoreA: 0, scoreB: 0, text1: '', text2: '', text3: '', exported: false, remaining: 1200 },
+        3: { unlocked: false, match: {}, cloze: {}, checked: false, scoreA: 0, scoreB: 0, text1: '', text2: '', text3: '', exported: false, remaining: 1200 },
+        4: { unlocked: false, match: {}, cloze: {}, checked: false, scoreA: 0, scoreB: 0, text1: '', text2: '', text3: '', exported: false, remaining: 1200 }
+      }
+    };
+  }
+
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    renderSidebar();
+  }
+
+  const nameInput = document.getElementById('student-name');
+  nameInput.value = state.name || '';
+  nameInput.addEventListener('input', () => { state.name = nameInput.value.trim(); saveState(); });
+
+  function formatTime(sec) {
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')} Min.`;
+  }
+
+  function startTimer(id) {
+    if (timers[id]) return;
+    timers[id] = setInterval(() => {
+      if (state.blocks[id].remaining > 0) {
+        state.blocks[id].remaining--;
+        const el = document.getElementById(`timer-${id}`);
+        if (el) el.textContent = `⏱ ${formatTime(state.blocks[id].remaining)}`;
+      }
+    }, 1000);
+  }
+
+  function renderSidebar() {
+    const doneCount = Object.values(state.blocks).filter(b => b.exported).length;
+    document.getElementById('overall-progress').textContent = `${doneCount} / 4 Blöcke erledigt`;
+
+    const nav = document.getElementById('nav-list');
+    nav.innerHTML = BLOCKS.map(b => {
+      const st = state.blocks[b.id];
+      const cls = ['block-nav', activeId === b.id ? 'active' : '', st.unlocked ? 'unlocked' : '', st.exported ? 'done' : ''].join(' ');
+      const statusText = st.exported ? `Abgabe bereit · ${st.scoreA + st.scoreB}/12` : (st.unlocked ? 'Freigeschaltet' : 'Gesperrt (Code nötig)');
+      return `
+        <button class="${cls}" data-open="${b.id}">
+          <div class="block-badge">${st.exported ? '✓' : b.id}</div>
+          <div>
+            <strong>${b.short}: ${b.title}</strong>
+            <small>${statusText}</small>
+          </div>
+        </button>`;
+    }).join('');
+
+    nav.querySelectorAll('[data-open]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeId = Number(btn.dataset.open);
+        state.activeId = activeId;
+        saveState();
+        renderMain();
+      });
+    });
+  }
+
+  function renderMain() {
+    const block = BLOCKS.find(b => b.id === activeId);
+    const st = state.blocks[block.id];
+    const main = document.getElementById('main-area');
+
+    if (!st.unlocked) {
+      main.innerHTML = `
+        <div class="block-header"><h2>${block.short}: ${block.title}</h2></div>
+        <div class="lock-screen">
+          <div style="font-size:2.4rem; margin-bottom:8px;">🔒</div>
+          <h3 style="margin:0 0 8px;">Dieser Block ist noch gesperrt</h3>
+          <p style="color:var(--muted); margin:0 0 18px;">Gib das Freischalt-Codewort aus der Videokonferenz ein:</p>
+          <div>
+            <input type="text" id="code-input" placeholder="CODE">
+            <button class="btn" id="btn-unlock">Freischalten</button>
+          </div>
+          <div class="feedback" id="code-fb"></div>
+        </div>`;
+      const unlock = () => {
+        const val = document.getElementById('code-input').value.trim().toUpperCase();
+        if (val === block.code) {
+          st.unlocked = true; saveState(); startTimer(block.id); renderMain();
+        } else {
+          const fb = document.getElementById('code-fb');
+          fb.className = 'feedback show bad';
+          fb.textContent = 'Das Codewort stimmt nicht. Achte auf das genannte Wort aus der Videokonferenz.';
+        }
+      };
+      document.getElementById('btn-unlock').addEventListener('click', unlock);
+      document.getElementById('code-input').addEventListener('keydown', e => { if (e.key === 'Enter') unlock(); });
+      return;
+    }
+
+    startTimer(block.id);
+
+    // Teil A Tabelle
+    const rowsA = block.matches.map((m, idx) => {
+      const val = st.match[idx] || '';
+      let cls = '';
+      if (st.checked) cls = (val === m.answer) ? 'correct' : 'wrong';
+      const opts = ['<option value="">– bitte wählen –</option>']
+        .concat(block.matchOptions.map(o => `<option value="${o}" ${val === o ? 'selected' : ''}>${o}</option>`)).join('');
+      return `<tr><td>${m.text}</td><td><select data-match="${idx}" class="${cls}">${opts}</select></td></tr>`;
+    }).join('');
+
+    // Teil B Lückentext
+    const clozeHtml = block.clozeParts.map(p => {
+      if (typeof p === 'string') return p;
+      const val = st.cloze[p.gap] || '';
+      let cls = '';
+      if (st.checked) cls = (val === p.answer) ? 'correct' : 'wrong';
+      const opts = ['<option value="">– wählen –</option>']
+        .concat(block.clozeOptions.map(o => `<option value="${o}" ${val === o ? 'selected' : ''}>${o}</option>`)).join('');
+      return `<select data-cloze="${p.gap}" class="${cls}">${opts}</select>`;
+    }).join('');
+
+    main.innerHTML = `
+      <div class="block-header">
+        <h2>${block.short}: ${block.title}</h2>
+        <div class="timer-pill" id="timer-${block.id}">⏱ ${formatTime(st.remaining)}</div>
+      </div>
+
+      <div class="part-box">
+        <h3 class="part-title">${block.partATitle}</h3>
+        <table class="match-table">${rowsA}</table>
+      </div>
+
+      <div class="part-box">
+        <h3 class="part-title">${block.partBTitle}</h3>
+        <div class="cloze-text">${clozeHtml}</div>
+      </div>
+
+      <div style="margin-bottom:18px;">
+        <button class="btn" id="btn-check">Teil A und Teil B prüfen</button>
+        <div class="feedback ${st.checked ? 'show ok' : ''}" id="ab-fb">
+          ${st.checked ? `Ergebnis: Teil A ${st.scoreA}/6 richtig · Teil B ${st.scoreB}/6 richtig (Gesamt: ${st.scoreA + st.scoreB}/12). Korrigiere rot markierte Felder gern noch einmal!` : ''}
+        </div>
+      </div>
+
+      <div class="part-box">
+        <h3 class="part-title">${block.partCTitle}</h3>
+        <div class="case-info">${block.caseInfo}</div>
+        <div class="case-q">${block.caseQ1}</div>
+        <textarea id="case-t1" placeholder="Schreibe hier deine Antwort zu C1...">${st.text1 || ''}</textarea>
+        <div class="case-q">${block.caseQ2}</div>
+        <textarea id="case-t2" placeholder="Schreibe hier deine Antwort zu C2...">${st.text2 || ''}</textarea>
+        <div class="case-q">${block.caseQ3}</div>
+        <textarea id="case-t3" placeholder="Schreibe hier deine Antwort zu C3...">${st.text3 || ''}</textarea>
+      </div>
+
+      <div class="submit-bar">
+        <span class="hint">Name oben eintragen, Teil A+B prüfen und alle drei Fallantworten C1, C2 und C3 ausformulieren.</span>
+        <button class="btn btn-ok" id="btn-export">⬇ Ergebniskarte für Schulmanager herunterladen (.png)</button>
+      </div>
+      <div class="feedback" id="export-fb"></div>
+    `;
+
+    main.querySelectorAll('[data-match]').forEach(sel => {
+      sel.addEventListener('change', () => {
+        st.match[Number(sel.dataset.match)] = sel.value;
+        st.checked = false; saveState();
+      });
+    });
+
+    main.querySelectorAll('[data-cloze]').forEach(sel => {
+      sel.addEventListener('change', () => {
+        st.cloze[Number(sel.dataset.cloze)] = sel.value;
+        st.checked = false; saveState();
+      });
+    });
+
+    document.getElementById('btn-check').addEventListener('click', () => {
+      let sA = 0, sB = 0;
+      block.matches.forEach((m, idx) => { if (st.match[idx] === m.answer) sA++; });
+      block.clozeParts.forEach(p => { if (typeof p !== 'string' && st.cloze[p.gap] === p.answer) sB++; });
+      st.scoreA = sA; st.scoreB = sB; st.checked = true;
+      saveState(); renderMain();
+    });
+
+    const t1 = document.getElementById('case-t1');
+    const t2 = document.getElementById('case-t2');
+    const t3 = document.getElementById('case-t3');
+    t1.addEventListener('input', () => { st.text1 = t1.value; saveState(); });
+    t2.addEventListener('input', () => { st.text2 = t2.value; saveState(); });
+    t3.addEventListener('input', () => { st.text3 = t3.value; saveState(); });
+
+    document.getElementById('btn-export').addEventListener('click', () => {
+      const fb = document.getElementById('export-fb');
+      const student = (state.name || '').trim();
+      const txt1 = (st.text1 || '').trim();
+      const txt2 = (st.text2 || '').trim();
+      const txt3 = (st.text3 || '').trim();
+      if (!student) {
+        fb.className = 'feedback show bad';
+        fb.textContent = 'Bitte trage ganz oben rechts zuerst deinen Vor- und Nachnamen ein.';
+        return;
+      }
+      if (!st.checked) {
+        fb.className = 'feedback show bad';
+        fb.textContent = 'Klicke bitte zuerst auf „Teil A und Teil B prüfen“.';
+        return;
+      }
+      if (txt1.length < 35 || txt2.length < 35 || txt3.length < 35) {
+        fb.className = 'feedback show bad';
+        fb.textContent = 'Bitte formuliere C1, C2 und C3 vollständig aus (jeweils mindestens 35 Zeichen).';
+        return;
+      }
+
+      downloadResultCard(block, student, st.scoreA, st.scoreB, txt1, txt2, txt3);
+      st.exported = true; saveState();
+      fb.className = 'feedback show ok';
+      fb.textContent = 'Ergebniskarte (.png) wurde gespeichert! Lade sie jetzt direkt im Schulmanager hoch.';
+    });
+  }
+
+  function downloadResultCard(block, student, scoreA, scoreB, txt1, txt2, txt3) {
+    const c = document.createElement('canvas');
+    c.width = 1100; c.height = 1220;
+    const ctx = c.getContext('2d');
+
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 1100, 1220);
+
+    // Kopf
+    ctx.fillStyle = '#1e3a8a'; ctx.fillRect(0, 0, 1100, 110);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 28px system-ui, sans-serif';
+    ctx.fillText(`Abgabe-Ergebniskarte · ${block.short}: ${block.title}`, 40, 50);
+    ctx.font = '20px system-ui, sans-serif';
+    ctx.fillText(`Name: ${student}   |   Zeitpunkt: ${new Date().toLocaleString('de-DE')}`, 40, 86);
+
+    // Punkte
+    ctx.fillStyle = '#dcfce7'; ctx.strokeStyle = '#15803d'; ctx.lineWidth = 3;
+    ctx.fillRect(40, 134, 1020, 68); ctx.strokeRect(40, 134, 1020, 68);
+    ctx.fillStyle = '#14532d'; ctx.font = 'bold 24px system-ui, sans-serif';
+    ctx.fillText(`Teil A (Zuordnung): ${scoreA}/6   |   Teil B (Lückentext): ${scoreB}/6   |   Gesamt: ${scoreA + scoreB}/12`, 64, 177);
+
+    // Antworten C1, C2, C3
+    const boxes = [
+      ['Antwort C1:', txt1, 224],
+      ['Antwort C2:', txt2, 552],
+      ['Antwort C3:', txt3, 880]
+    ];
+    boxes.forEach(([lbl, txt, y]) => {
+      ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2;
+      ctx.fillRect(40, y, 1020, 305); ctx.strokeRect(40, y, 1020, 305);
+      ctx.fillStyle = '#1e3a8a'; ctx.font = 'bold 20px system-ui, sans-serif';
+      ctx.fillText(lbl, 62, y + 36);
+      ctx.fillStyle = '#0f172a'; ctx.font = '19px system-ui, sans-serif';
+      wrapText(ctx, txt, 62, y + 72, 976, 27);
+    });
+
+    const a = document.createElement('a');
+    const safeName = student.replace(/[^a-zA-Z0-9äöüÄÖÜß_-]/g, '_');
+    a.href = c.toDataURL('image/png');
+    a.download = `Block${block.id}_${safeName}.png`;
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+    const paragraphs = text.split('\n');
+    let curY = y;
+    for (const para of paragraphs) {
+      const words = para.split(' ');
+      let line = '';
+      for (const word of words) {
+        const test = line ? line + ' ' + word : word;
+        if (ctx.measureText(test).width > maxWidth && line) {
+          ctx.fillText(line, x, curY);
+          line = word; curY += lineHeight;
+        } else {
+          line = test;
+        }
+      }
+      if (line) { ctx.fillText(line, x, curY); curY += lineHeight; }
+    }
+  }
+
+  renderSidebar();
+  renderMain();
+})();
+</script>
+</body>
+</html>
