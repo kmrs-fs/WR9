@@ -154,7 +154,7 @@
     <div class="grid">
       <article class="card card-3">
         <div>
-          <span class="tag tag-3">Distanzstunde • 4 Blöcke à 20 Min.</span>
+          <span class="tag tag-3">Distanzstunde • 4 Blöcke à 17 Min.</span>
           <h2>Rundum-Wiederholung</h2>
           <p>Wiederhole alle bisherigen Themen in vier freischaltbaren Blöcken mit Zuordnungen, Lückentexten und Fallanalysen rund um Max und Lisa.</p>
           <ul>
@@ -225,7 +225,7 @@
         const s2 = localStorage.getItem("wr_jarb_score");
         if (s1) document.getElementById("score-bbig").textContent = s1;
         if (s2) document.getElementById("score-jarb").textContent = s2;
-        const d = JSON.parse(localStorage.getItem("wr9c_distanz_wiederholung_v3") || "null");
+        const d = JSON.parse(localStorage.getItem("wr9c_distanz_wiederholung_v4") || "null");
         if (d && d.blocks) {
           const done = Object.values(d.blocks).filter(b => b.exported).length;
           document.getElementById("score-distanz").textContent = done + " / 4 Blöcke";
