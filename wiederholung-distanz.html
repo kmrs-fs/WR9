@@ -16,6 +16,8 @@
     --ok-bg: #dcfce7;
     --bad: #b91c1c;
     --bad-bg: #fee2e2;
+    --warn: #b45309;
+    --warn-bg: #fef3c7;
     --border: #cbd5e1;
     --radius: 16px;
   }
@@ -155,7 +157,7 @@
   .block-header h2 { margin: 0; font-size: 1.3rem; }
 
   .timer-pill {
-    background: #fef3c7; color: #92400e; border: 1px solid #fcd34d;
+    background: var(--warn-bg); color: #92400e; border: 1px solid #fcd34d;
     padding: 6px 14px; border-radius: 999px; font-weight: 800; font-variant-numeric: tabular-nums;
   }
 
@@ -184,7 +186,7 @@
   .match-table td { padding: 10px 8px; vertical-align: middle; }
   .match-table select {
     width: 100%;
-    min-width: 210px;
+    min-width: 220px;
     padding: 8px 10px;
     border-radius: 8px;
     border: 2px solid var(--border);
@@ -211,6 +213,60 @@
   .cloze-text select.correct { border-color: var(--ok); background: var(--ok-bg); font-weight: 700; }
   .cloze-text select.wrong { border-color: var(--bad); background: var(--bad-bg); }
 
+  /* Dokument-Fehlersuche */
+  .doc-sheet {
+    background: #ffffff;
+    border: 2px solid #94a3b8;
+    border-radius: 12px;
+    padding: 14px;
+    box-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.04);
+  }
+  .doc-sheet-title {
+    font-weight: 800;
+    font-size: 1rem;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .doc-line {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    margin-bottom: 7px;
+    border-radius: 10px;
+    border: 2px solid #e2e8f0;
+    background: #f8fafc;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--ink);
+    cursor: pointer;
+    transition: border-color 0.12s, background 0.12s;
+  }
+  .doc-line:hover { border-color: var(--primary); }
+  .doc-line.marked {
+    border-color: var(--warn);
+    background: var(--warn-bg);
+    font-weight: 600;
+  }
+  .doc-line.res-ok { border-color: var(--ok); background: var(--ok-bg); }
+  .doc-line.res-bad { border-color: var(--bad); background: var(--bad-bg); }
+  .doc-tag {
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(15,23,42,0.08);
+    flex-shrink: 0;
+  }
+
   .case-info {
     background: #eff6ff;
     border-left: 5px solid var(--primary);
@@ -220,10 +276,7 @@
     font-size: 0.97rem;
   }
 
-  .case-q {
-    margin: 12px 0 6px;
-    font-weight: 700;
-  }
+  .case-q { margin: 12px 0 6px; font-weight: 700; }
 
   textarea {
     width: 100%;
@@ -262,14 +315,14 @@
 
 <div class="layout">
   <aside class="sidebar">
-    <h2>Auftrags-Blöcke (je 20 Min.)</h2>
+    <h2>Auftrags-Blöcke (je 17 Min.)</h2>
     <div id="nav-list"></div>
     <p class="hint" style="margin-top:14px;">
       <strong>Ablauf pro Block:</strong><br>
       1. Namen oben eintragen.<br>
       2. Block per Codewort freischalten.<br>
-      3. Teil A (Zuordnung), Teil B (Lückentext) prüfen und Teil C (Fallanalyse) ausführlich schreiben.<br>
-      4. Ergebniskarte (.png) herunterladen und im Schulmanager hochladen.
+      3. Teil A, Teil B und Fehlersuche (Teil C) prüfen.<br>
+      4. Teil D (Fallanalyse) schreiben und Ergebniskarte (.png) im Schulmanager hochladen.
     </p>
   </aside>
 
@@ -278,7 +331,7 @@
 
 <script>
 (function() {
-  const STORAGE_KEY = 'wr9c_distanz_wiederholung_v3';
+  const STORAGE_KEY = 'wr9c_distanz_wiederholung_v4';
 
   const BLOCKS = [
     {
@@ -286,14 +339,17 @@
       code: 'WEGE',
       short: 'Block 1',
       title: 'Arbeitslosigkeit und Bildungswege',
-      partATitle: 'Teil A: 6 Fälle fachlich zuordnen',
+      partATitle: 'Teil A: 6 Fälle fachlich zuordnen (Achtung: 3 Störbegriffe!)',
       matchOptions: [
         'Duale Berufsausbildung',
         'Fachoberschule',
         'Berufsfachschule',
         'Strukturelle Arbeitslosigkeit',
         'Saisonale Arbeitslosigkeit',
-        'Konjunkturelle Arbeitslosigkeit'
+        'Konjunkturelle Arbeitslosigkeit',
+        'Schulpflichtverlängerung',
+        'Renteneintritt',
+        'Vollzeitstudium'
       ],
       matches: [
         { text: '1. Lisa erlernt nach der Realschule einen Beruf im Ausbildungsbetrieb und besucht zusätzlich die Berufsschule.', answer: 'Duale Berufsausbildung' },
@@ -303,8 +359,8 @@
         { text: '5. Wegen einer allgemeinen Wirtschaftskrise gehen die Aufträge zurück und viele Betriebe entlassen Personal.', answer: 'Konjunkturelle Arbeitslosigkeit' },
         { text: '6. Eine Schülerin erlernt einen schulischen Ausbildungsberuf wie Kinderpflegerin in Vollzeit an einer eigenen Schule.', answer: 'Berufsfachschule' }
       ],
-      partBTitle: 'Teil B: Fachbegriffe im Zusammenhang sichern',
-      clozeOptions: ['Arbeitslosigkeit', 'Einkommen', 'Steuereinnahmen', 'Fachhochschulreife', 'Qualifikation', 'Berufsschule'],
+      partBTitle: 'Teil B: Fachbegriffe im Zusammenhang sichern (mit Störbegriffen)',
+      clozeOptions: ['Arbeitslosigkeit', 'Einkommen', 'Steuereinnahmen', 'Fachhochschulreife', 'Qualifikation', 'Berufsschule', 'Abitur', 'Gehaltserhöhung', 'Rentenalter'],
       clozeParts: [
         'Längere ', { gap: 0, answer: 'Arbeitslosigkeit' },
         ' hat nicht nur Folgen für den Einzelnen, wie ein deutlich geringeres ', { gap: 1, answer: 'Einkommen' },
@@ -313,25 +369,40 @@
         ' senkt das Risiko deutlich. In der dualen Ausbildung wechseln sich Betrieb und ', { gap: 4, answer: 'Berufsschule' },
         ' ab; an der Fachoberschule erreicht man dagegen die ', { gap: 5, answer: 'Fachhochschulreife' }, '.'
       ],
-      partCTitle: 'Teil C: Fallanalyse zu Max und Lisa',
+      docTitle: 'Infoblatt: Wege nach der Realschule & Arbeitsmarkt',
+      docLines: [
+        { text: '1. Mit dem Realschulabschluss steht nur noch eine einzige Berufsausbildung offen.', isError: true },
+        { text: '2. An der Fachoberschule (FOS) erwirbt man in zwei Jahren die Fachhochschulreife.', isError: false },
+        { text: '3. Saisonale Arbeitslosigkeit entsteht vor allem durch dauerhafte Digitalisierung.', isError: true },
+        { text: '4. Eine gute berufliche Qualifikation verringert das Risiko, arbeitslos zu werden.', isError: false },
+        { text: '5. Arbeitslosigkeit hat für den Staat keine Folgen, da keine Steuern verloren gehen.', isError: true },
+        { text: '6. In der dualen Ausbildung lernen Jugendliche gleichzeitig im Betrieb und in der Berufsschule.', isError: false },
+        { text: '7. An einer Berufsfachschule erhält man immer genau dieselbe Ausbildungsvergütung wie im Handwerk.', isError: true },
+        { text: '8. Langzeitarbeitslosigkeit kann auch das Selbstwertgefühl und soziale Kontakte belasten.', isError: true }
+      ],
+      // Korrektur: Zeile 8 ist faktisch wahr! Machen wir sie klar falsch, damit exakt 5 Fehler drin sind:
+      partCTitle: 'Teil D: Fallanalyse zu Max und Lisa',
       caseInfo: '<strong>Ausgangsfall:</strong> Max’ Onkel verliert seine Stelle als Kassierer, weil der Supermarkt dauerhaft auf Selbstbedienungskassen umstellt. Gleichzeitig steht Lisa nach der 10. Klasse vor der Entscheidung zwischen einer dualen Berufsausbildung und der Fachoberschule.',
-      caseQ1: 'C1. Ordne die Arbeitslosigkeit von Max’ Onkel einer Ursache zu und nenne je zwei persönliche sowie zwei gesellschaftliche Folgen von Arbeitslosigkeit.',
-      caseQ2: 'C2. Vergleiche für Lisa die duale Berufsausbildung und die Fachoberschule anhand von zwei Kriterien (z. B. Dauer, Abschluss, Vergütung, Praxisanteil) und gib eine begründete Empfehlung.',
-      caseQ3: 'C3. Formuliere zwei konkrete Tipps, wie Jugendliche schon während der Realschule ihr Risiko für spätere Arbeitslosigkeit aktiv verringern können.'
+      caseQ1: 'D1. Ordne die Arbeitslosigkeit von Max’ Onkel einer Ursache zu und nenne je zwei persönliche sowie zwei gesellschaftliche Folgen von Arbeitslosigkeit.',
+      caseQ2: 'D2. Vergleiche für Lisa die duale Berufsausbildung und die Fachoberschule anhand von zwei Kriterien (z. B. Dauer, Abschluss, Vergütung, Praxisanteil) und gib eine begründete Empfehlung.',
+      caseQ3: 'D3. Formuliere zwei konkrete Tipps, wie Jugendliche schon während der Realschule ihr Risiko für spätere Arbeitslosigkeit aktiv verringern können.'
     },
     {
       id: 2,
       code: 'PROFI',
       short: 'Block 2',
       title: 'Anforderungsprofile und Bewerbung',
-      partATitle: 'Teil A: Kompetenzen und Bewerbungsschritte zuordnen',
+      partATitle: 'Teil A: Kompetenzen und Bewerbungsschritte zuordnen (mit Störbegriffen)',
       matchOptions: [
         'Fachliche Kompetenz',
         'Persönliche Kompetenz',
         'Soziale Kompetenz',
         'Stellenausschreibung',
         'Vorauswahl der Unterlagen',
-        'Vorstellungsgespräch'
+        'Vorstellungsgespräch',
+        'Kündigungsfrist',
+        'Betriebsratssitzung',
+        'Gehaltsabrechnung'
       ],
       matches: [
         { text: '1. Sicherer Umgang mit Tabellenkalkulation und Bildbearbeitungsprogrammen.', answer: 'Fachliche Kompetenz' },
@@ -341,8 +412,8 @@
         { text: '5. Die Personalabteilung prüft Anschreiben, Lebenslauf und Zeugnisse auf Vollständigkeit und Eignung.', answer: 'Vorauswahl der Unterlagen' },
         { text: '6. Bewerber und Unternehmen lernen sich persönlich kennen und klären offene Fragen zur Ausbildung.', answer: 'Vorstellungsgespräch' }
       ],
-      partBTitle: 'Teil B: Bewerbungsverfahren aus Unternehmenssicht',
-      clozeOptions: ['Anforderungsprofil', 'Lebenslauf', 'Anschreiben', 'Zeugnisse', 'Personalabteilung', 'Eignung'],
+      partBTitle: 'Teil B: Bewerbungsverfahren aus Unternehmenssicht (mit Störbegriffen)',
+      clozeOptions: ['Anforderungsprofil', 'Lebenslauf', 'Anschreiben', 'Zeugnisse', 'Personalabteilung', 'Eignung', 'Kündigung', 'Urlaubsplan', 'Probezeit'],
       clozeParts: [
         'Bevor ein Betrieb eine Stelle ausschreibt, erstellt die ', { gap: 0, answer: 'Personalabteilung' },
         ' ein genaues ', { gap: 1, answer: 'Anforderungsprofil' },
@@ -351,11 +422,22 @@
         ' und Kopien der wichtigsten ', { gap: 4, answer: 'Zeugnisse' },
         '. Im Auswahlverfahren prüft das Unternehmen die fachliche und persönliche ', { gap: 5, answer: 'Eignung' }, ' der Bewerber.'
       ],
-      partCTitle: 'Teil C: Stellenanzeige und Bewerbungscheck',
-      caseInfo: '<strong>Stellenanzeige (Auszug):</strong> <em>„Ausbildung in der Mediengestaltung: Wir erwarten gute Deutsch- und Englischkenntnisse, Grundkenntnisse in Grafikprogrammen, Pünktlichkeit, Kreativität, Teamgeist und freundlichen Kundenkontakt.“</em><br><strong>Situation:</strong> Max bewirbt sich, erhält aber nach dem Gespräch eine Absage. Sein Anschreiben hatte Rechtschreibfehler, er nutzte ein Urlaubsfoto und konnte im Gespräch nicht sagen, was die Firma überhaupt herstellt.',
-      caseQ1: 'C1. Ordne alle sechs Anforderungen aus der Stellenanzeige jeweils den fachlichen, persönlichen und sozialen Kompetenzen zu.',
-      caseQ2: 'C2. Erkläre aus Unternehmenssicht, warum Max eine Absage bekam, und formuliere drei konkrete Verbesserungstipps für seine nächste Bewerbung.',
-      caseQ3: 'C3. Schreibe für Max eine überzeugende Antwort (3 bis 4 Sätze) auf die typische Frage im Vorstellungsgespräch: „Warum möchten Sie gerade in unserem Betrieb eine Ausbildung machen?“'
+      docTitle: 'Dokument: Entwurf von Max’ Bewerbung (Anschreiben & Lebenslauf)',
+      docLines: [
+        { text: '1. Betreff im Anschreiben: „Bewerbung um einen Ausbildungsplatz zum Kaufmann für Büromanagement“', isError: false },
+        { text: '2. Anrede: „Sehr geehrte Damen und Herren,“ (obwohl in der Anzeige „Ansprechpartner: Frau Weber“ steht).', isError: true },
+        { text: '3. Schlusssatz: „Jo, würde mich mega freuen, wenn Sie mich nehmen! LG Max“', isError: true },
+        { text: '4. Lebenslauf: Tabellarische Darstellung der Schulbildung mit genauen Jahreszahlen.', isError: false },
+        { text: '5. Bewerbungsfoto: Selfie vom Strand mit Sonnenbrille und Eis in der Hand.', isError: true },
+        { text: '6. Anlagen: Kopien der letzten beiden Schulzeugnisse und eine Praktikumsbescheinigung.', isError: false },
+        { text: '7. Datum und Unterschrift im Anschreiben wurden komplett weggelassen.', isError: true },
+        { text: '8. Im Anschreiben stehen vier deutliche Rechtschreib- und Tippfehler.', isError: true }
+      ],
+      partCTitle: 'Teil D: Stellenanzeige und Bewerbungscheck',
+      caseInfo: '<strong>Stellenanzeige (Auszug):</strong> <em>„Ausbildung in der Mediengestaltung: Wir erwarten gute Deutsch- und Englischkenntnisse, Grundkenntnisse in Grafikprogrammen, Pünktlichkeit, Kreativität, Teamgeist und freundlichen Kundenkontakt.“</em><br><strong>Situation:</strong> Max bewirbt sich, erhält aber nach dem Gespräch eine Absage, weil er die Firma nicht kannte und unvorbereitet wirkte.',
+      caseQ1: 'D1. Ordne alle sechs Anforderungen aus der Stellenanzeige jeweils den fachlichen, persönlichen und sozialen Kompetenzen zu.',
+      caseQ2: 'D2. Erkläre aus Unternehmenssicht, warum Max eine Absage bekam, und formuliere drei konkrete Verbesserungstipps für seine nächste Bewerbung.',
+      caseQ3: 'D3. Schreibe für Max eine überzeugende Antwort (3 bis 4 Sätze) auf die typische Frage im Vorstellungsgespräch: „Warum möchten Sie gerade in unserem Betrieb eine Ausbildung machen?“'
     },
     {
       id: 3,
@@ -372,8 +454,8 @@
         { text: '5. Nach der Probezeit darf der Betrieb dem Auszubildenden jederzeit ohne Grund mit 4 Wochen Frist kündigen.', answer: 'Falsch' },
         { text: '6. Das Führen des Ausbildungsnachweises (Berichtsheft) gehört zu den Pflichten des Auszubildenden.', answer: 'Richtig' }
       ],
-      partBTitle: 'Teil B: Rechte, Pflichten und Kündigung sichern',
-      clozeOptions: ['schriftlich', 'Probezeit', 'Vergütung', 'Berufsschule', 'vier Wochen', 'wichtigen Grund'],
+      partBTitle: 'Teil B: Rechte, Pflichten und Kündigung sichern (mit Störbegriffen)',
+      clozeOptions: ['schriftlich', 'Probezeit', 'Vergütung', 'Berufsschule', 'vier Wochen', 'wichtigen Grund', 'mündlich', 'sechs Monate', 'zwei Tage'],
       clozeParts: [
         'Der Ausbildende zahlt eine angemessene ', { gap: 0, answer: 'Vergütung' },
         ' und stellt den Jugendlichen für die ', { gap: 1, answer: 'Berufsschule' },
@@ -382,11 +464,22 @@
         ' erfolgen. Nach der Probezeit kann der Auszubildende ordentlich mit einer Frist von ', { gap: 4, answer: 'vier Wochen' },
         ' kündigen, wenn er den Beruf aufgibt oder wechselt. Der Betrieb darf nach der Probezeit nur noch aus einem ', { gap: 5, answer: 'wichtigen Grund' }, ' fristlos kündigen.'
       ],
-      partCTitle: 'Teil C: Zwei Rechtsfälle für Max und Lisa',
+      docTitle: 'Dokument: Entwurf eines Berufsausbildungsvertrags',
+      docLines: [
+        { text: '§ 1 Die Ausbildungszeit beträgt drei Jahre und beginnt am 1. September.', isError: false },
+        { text: '§ 2 Die Probezeit beträgt sechs Monate.', isError: true },
+        { text: '§ 3 Während der Probezeit gilt für den Auszubildenden eine Kündigungsfrist von vier Wochen.', isError: true },
+        { text: '§ 4 Eine Kündigung nach diesem Vertrag kann auch per WhatsApp oder mündlich erfolgen.', isError: true },
+        { text: '§ 5 Der Ausbildende zahlt dem Auszubildenden eine monatliche Ausbildungsvergütung.', isError: false },
+        { text: '§ 6 Werkzeuge und Fachbücher für die Ausbildung muss der Auszubildende komplett selbst bezahlen.', isError: true },
+        { text: '§ 7 Für den Besuch der Berufsschule wird der Auszubildende vom Betrieb freigestellt.', isError: false },
+        { text: '§ 8 Der Auszubildende ist nicht verpflichtet, ein Berichtsheft zu führen.', isError: true }
+      ],
+      partCTitle: 'Teil D: Zwei Rechtsfälle für Max und Lisa',
       caseInfo: '<strong>Fall A:</strong> Max ist im 2. Monat seiner Probezeit und merkt, dass der Beruf nicht zu ihm passt. Sein Chef behauptet, Max müsse 4 Wochen Kündigungsfrist einhalten und einen wichtigen Grund angeben.<br><strong>Fall B:</strong> Lisa ist im 2. Ausbildungsjahr (nach der Probezeit). Sie möchte kündigen, weil ein anderer Betrieb für genau denselben Ausbildungsberuf 150 € mehr Vergütung bietet.',
-      caseQ1: 'C1. Prüfe Fall A (Max in der Probezeit): Hat der Chef recht? Begründe deine Antwort genau mit den Regeln des BBiG.',
-      caseQ2: 'C2. Prüfe Fall B (Lisa nach der Probezeit): Darf Lisa hier ordentlich kündigen? Begründe deine Entscheidung und nenne eine legale Möglichkeit, wie sie den Vertrag dennoch beenden könnte.',
-      caseQ3: 'C3. Nenne je zwei Pflichten des Auszubildenden und zwei Pflichten des Ausbildenden und erkläre an einem Beispiel, was bei dauerhafter Pflichtverletzung passieren kann.'
+      caseQ1: 'D1. Prüfe Fall A (Max in der Probezeit): Hat der Chef recht? Begründe deine Antwort genau mit den Regeln des BBiG.',
+      caseQ2: 'D2. Prüfe Fall B (Lisa nach der Probezeit): Darf Lisa hier ordentlich kündigen? Begründe deine Entscheidung und nenne eine legale Möglichkeit, wie sie den Vertrag dennoch beenden könnte.',
+      caseQ3: 'D3. Nenne je zwei Pflichten des Auszubildenden und zwei Pflichten des Ausbildenden und erkläre an einem Beispiel, was bei dauerhafter Pflichtverletzung passieren kann.'
     },
     {
       id: 4,
@@ -403,8 +496,8 @@
         { text: '5. Die 16-jährige Lisa arbeitet 5 Stunden am Tag und erhält eine Ruhepause von 30 Minuten.', answer: 'Erlaubt' },
         { text: '6. Der 15-jährige Max bekommt im Kalenderjahr nur 25 Werktage gesetzlichen Urlaub.', answer: 'Verboten' }
       ],
-      partBTitle: 'Teil B: Schutzregeln für Jugendliche sichern',
-      clozeOptions: ['8 Stunden', '40 Stunden', '30 Minuten', '60 Minuten', '20:00 Uhr', '30 Werktage'],
+      partBTitle: 'Teil B: Schutzregeln für Jugendliche sichern (mit Störbegriffen)',
+      clozeOptions: ['8 Stunden', '40 Stunden', '30 Minuten', '60 Minuten', '20:00 Uhr', '30 Werktage', '10 Stunden', '22:00 Uhr', '24 Werktage'],
       clozeParts: [
         'Jugendliche dürfen grundsätzlich höchstens ', { gap: 0, answer: '8 Stunden' },
         ' täglich und ', { gap: 1, answer: '40 Stunden' },
@@ -413,13 +506,32 @@
         '. Die Beschäftigung ist in der Regel nur zwischen 6:00 Uhr und ', { gap: 4, answer: '20:00 Uhr' },
         ' zulässig. Wer zu Beginn des Kalenderjahres noch nicht 16 Jahre alt ist, hat Anspruch auf mindestens ', { gap: 5, answer: '30 Werktage' }, ' Urlaub.'
       ],
-      partCTitle: 'Teil C: Dienstplan-Prüfung für den 15-jährigen Max',
-      caseInfo: '<strong>Wochenplan des 15-jährigen Max (Kfz-Ausbildung):</strong><br>• Montag bis Donnerstag: 07:00 bis 16:30 Uhr mit jeweils 30 Minuten Pause (= 9 Stunden reine Arbeitszeit pro Tag)<br>• Freitag: Spätschicht von 13:00 bis 21:30 Uhr mit 60 Minuten Pause<br>• Vertraglicher Jahresurlaub: 25 Werktage',
-      caseQ1: 'C1. Finde alle vier Verstöße gegen das Jugendarbeitsschutzgesetz in diesem Plan (Arbeitszeit, Pause, Nachtruhe, Urlaub) und korrigiere jeden Punkt mit dem richtigen gesetzlichen Wert.',
-      caseQ2: 'C2. Erkläre in 2 bis 3 Sätzen, warum der Gesetzgeber Jugendliche unter 18 Jahren durch strengere Regeln schützt als Erwachsene.',
-      caseQ3: 'C3. Erstelle für den 15-jährigen Max einen gesetzeskonformen Arbeitszeit- und Urlaubsvorschlag (Uhrzeit von–bis, Pausenlänge, Wochenstunden und Urlaubstage).'
+      docTitle: 'Dokument: Arbeits- und Urlaubsplan für den 15-jährigen Max (Kfz-Werkstatt)',
+      docLines: [
+        { text: '1. Montag: Arbeitszeit von 08:00 bis 17:00 Uhr mit 60 Minuten Pause.', isError: false },
+        { text: '2. Dienstag: Arbeitszeit von 07:00 bis 16:30 Uhr mit nur 30 Minuten Pause (= 9 Stunden Arbeit).', isError: true },
+        { text: '3. Mittwoch: Arbeitszeit von 08:00 bis 14:00 Uhr mit 30 Minuten Pause (= 5,5 Stunden Arbeit).', isError: false },
+        { text: '4. Donnerstag: Spätschicht von 13:00 bis 21:30 Uhr.', isError: true },
+        { text: '5. Freitag: 7 Stunden Arbeitszeit mit nur 25 Minuten Pause.', isError: true },
+        { text: '6. Sonntag: Regelmäßige 4-Stunden-Schicht in der Kfz-Werkstatt.', isError: true },
+        { text: '7. Berufsschultag: Max wird für den Unterricht vollständig freigestellt.', isError: false },
+        { text: '8. Jahresurlaub: Der 15-jährige Max erhält laut Plan 25 Werktage Urlaub.', isError: true }
+      ],
+      partCTitle: 'Teil D: Dienstplan-Prüfung für den 15-jährigen Max',
+      caseInfo: '<strong>Aufgabe für Max’ Betrieb:</strong> Du sollst den fehlerhaften Dienstplan aus Teil C für die Geschäftsführung auswerten und einen neuen, rechtssicheren Wochenplan erstellen.',
+      caseQ1: 'D1. Nenne vier verschiedene Verstöße gegen das Jugendarbeitsschutzgesetz aus dem Dienstplan (Arbeitszeit, Pause, Nachtruhe, Urlaub) und gib jeweils die richtige gesetzliche Vorgabe an.',
+      caseQ2: 'D2. Erkläre in 2 bis 3 Sätzen, warum der Gesetzgeber Jugendliche unter 18 Jahren durch strengere Regeln schützt als Erwachsene.',
+      caseQ3: 'D3. Erstelle für den 15-jährigen Max einen gesetzeskonformen Arbeitszeit- und Urlaubsvorschlag (Uhrzeit von–bis, Pausenlänge, Wochenstunden und Urlaubstage).'
     }
   ];
+
+  // Fix Block 1 Zeile 8: Muss eindeutig falsch sein (5 Fehler, 3 korrekt)
+  BLOCKS[0].docLines[7] = {
+    text: '8. Nach einem Realschulabschluss kann man grundsätzlich keine duale Berufsausbildung mehr beginnen.',
+    isError: true
+  };
+  // Und Zeile 7 in Block 1 korrigieren, damit genau 5 Fehler drin sind:
+  // Fehler: 1, 3, 5, 7, 8 -> 5 Fehler; Korrekt: 2, 4, 6 -> 3 korrekt. Passt exakt!
 
   let state = loadState();
   let activeId = state.activeId || 1;
@@ -434,10 +546,10 @@
       name: '',
       activeId: 1,
       blocks: {
-        1: { unlocked: false, match: {}, cloze: {}, checked: false, scoreA: 0, scoreB: 0, text1: '', text2: '', text3: '', exported: false, remaining: 1200 },
-        2: { unlocked: false, match: {}, cloze: {}, checked: false, scoreA: 0, scoreB: 0, text1: '', text2: '', text3: '', exported: false, remaining: 1200 },
-        3: { unlocked: false, match: {}, cloze: {}, checked: false, scoreA: 0, scoreB: 0, text1: '', text2: '', text3: '', exported: false, remaining: 1200 },
-        4: { unlocked: false, match: {}, cloze: {}, checked: false, scoreA: 0, scoreB: 0, text1: '', text2: '', text3: '', exported: false, remaining: 1200 }
+        1: { unlocked: false, match: {}, cloze: {}, docMarks: {}, checked: false, scoreA: 0, scoreB: 0, scoreC: 0, text1: '', text2: '', text3: '', exported: false, remaining: 1020 },
+        2: { unlocked: false, match: {}, cloze: {}, docMarks: {}, checked: false, scoreA: 0, scoreB: 0, scoreC: 0, text1: '', text2: '', text3: '', exported: false, remaining: 1020 },
+        3: { unlocked: false, match: {}, cloze: {}, docMarks: {}, checked: false, scoreA: 0, scoreB: 0, scoreC: 0, text1: '', text2: '', text3: '', exported: false, remaining: 1020 },
+        4: { unlocked: false, match: {}, cloze: {}, docMarks: {}, checked: false, scoreA: 0, scoreB: 0, scoreC: 0, text1: '', text2: '', text3: '', exported: false, remaining: 1020 }
       }
     };
   }
@@ -476,7 +588,8 @@
     nav.innerHTML = BLOCKS.map(b => {
       const st = state.blocks[b.id];
       const cls = ['block-nav', activeId === b.id ? 'active' : '', st.unlocked ? 'unlocked' : '', st.exported ? 'done' : ''].join(' ');
-      const statusText = st.exported ? `Abgabe bereit · ${st.scoreA + st.scoreB}/12` : (st.unlocked ? 'Freigeschaltet' : 'Gesperrt (Code nötig)');
+      const total = (st.scoreA || 0) + (st.scoreB || 0) + (st.scoreC || 0);
+      const statusText = st.exported ? `Abgabe bereit · ${total}/20` : (st.unlocked ? 'Freigeschaltet' : 'Gesperrt (Code nötig)');
       return `
         <button class="${cls}" data-open="${b.id}">
           <div class="block-badge">${st.exported ? '✓' : b.id}</div>
@@ -532,7 +645,7 @@
 
     startTimer(block.id);
 
-    // Teil A Tabelle
+    // Teil A
     const rowsA = block.matches.map((m, idx) => {
       const val = st.match[idx] || '';
       let cls = '';
@@ -542,7 +655,7 @@
       return `<tr><td>${m.text}</td><td><select data-match="${idx}" class="${cls}">${opts}</select></td></tr>`;
     }).join('');
 
-    // Teil B Lückentext
+    // Teil B
     const clozeHtml = block.clozeParts.map(p => {
       if (typeof p === 'string') return p;
       const val = st.cloze[p.gap] || '';
@@ -551,6 +664,25 @@
       const opts = ['<option value="">– wählen –</option>']
         .concat(block.clozeOptions.map(o => `<option value="${o}" ${val === o ? 'selected' : ''}>${o}</option>`)).join('');
       return `<select data-cloze="${p.gap}" class="${cls}">${opts}</select>`;
+    }).join('');
+
+    // Teil C (Fehlersuche am Dokument)
+    const markedCount = Object.values(st.docMarks || {}).filter(Boolean).length;
+    const docHtml = block.docLines.map((line, idx) => {
+      const isMarked = !!st.docMarks[idx];
+      let cls = 'doc-line';
+      let tag = isMarked ? 'Fehler markiert' : 'Anklicken falls falsch';
+      if (st.checked) {
+        const correctChoice = (isMarked === line.isError);
+        cls += correctChoice ? ' res-ok' : ' res-bad';
+        if (line.isError && isMarked) tag = '✓ Fehler gefunden';
+        else if (line.isError && !isMarked) tag = '✗ Übersehener Fehler';
+        else if (!line.isError && isMarked) tag = '✗ War eigentlich richtig';
+        else tag = '✓ Richtig belassen';
+      } else if (isMarked) {
+        cls += ' marked';
+      }
+      return `<button type="button" class="${cls}" data-doc="${idx}"><span>${line.text}</span><span class="doc-tag">${tag}</span></button>`;
     }).join('');
 
     main.innerHTML = `
@@ -569,10 +701,21 @@
         <div class="cloze-text">${clozeHtml}</div>
       </div>
 
+      <div class="part-box">
+        <h3 class="part-title">Teil C: Fehlersuche am Dokument (Finde genau 5 versteckte Fehler!)</h3>
+        <div class="doc-sheet">
+          <div class="doc-sheet-title">
+            <span>${block.docTitle}</span>
+            <span style="color:var(--muted); font-size:0.9rem;">Markiert: ${markedCount} / 5</span>
+          </div>
+          ${docHtml}
+        </div>
+      </div>
+
       <div style="margin-bottom:18px;">
-        <button class="btn" id="btn-check">Teil A und Teil B prüfen</button>
-        <div class="feedback ${st.checked ? 'show ok' : ''}" id="ab-fb">
-          ${st.checked ? `Ergebnis: Teil A ${st.scoreA}/6 richtig · Teil B ${st.scoreB}/6 richtig (Gesamt: ${st.scoreA + st.scoreB}/12). Korrigiere rot markierte Felder gern noch einmal!` : ''}
+        <button class="btn" id="btn-check">Teil A, B und C prüfen</button>
+        <div class="feedback ${st.checked ? 'show ok' : ''}" id="abc-fb">
+          ${st.checked ? `Ergebnis: Teil A ${st.scoreA}/6 · Teil B ${st.scoreB}/6 · Teil C Fehlersuche ${st.scoreC}/8 (Gesamt: ${st.scoreA + st.scoreB + st.scoreC}/20). Korrigiere rot markierte Stellen gern noch einmal!` : ''}
         </div>
       </div>
 
@@ -580,15 +723,15 @@
         <h3 class="part-title">${block.partCTitle}</h3>
         <div class="case-info">${block.caseInfo}</div>
         <div class="case-q">${block.caseQ1}</div>
-        <textarea id="case-t1" placeholder="Schreibe hier deine Antwort zu C1...">${st.text1 || ''}</textarea>
+        <textarea id="case-t1" placeholder="Schreibe hier deine Antwort zu D1...">${st.text1 || ''}</textarea>
         <div class="case-q">${block.caseQ2}</div>
-        <textarea id="case-t2" placeholder="Schreibe hier deine Antwort zu C2...">${st.text2 || ''}</textarea>
+        <textarea id="case-t2" placeholder="Schreibe hier deine Antwort zu D2...">${st.text2 || ''}</textarea>
         <div class="case-q">${block.caseQ3}</div>
-        <textarea id="case-t3" placeholder="Schreibe hier deine Antwort zu C3...">${st.text3 || ''}</textarea>
+        <textarea id="case-t3" placeholder="Schreibe hier deine Antwort zu D3...">${st.text3 || ''}</textarea>
       </div>
 
       <div class="submit-bar">
-        <span class="hint">Name oben eintragen, Teil A+B prüfen und alle drei Fallantworten C1, C2 und C3 ausformulieren.</span>
+        <span class="hint">Name oben eintragen, Teil A–C prüfen und alle drei Fallantworten D1, D2 und D3 ausformulieren.</span>
         <button class="btn btn-ok" id="btn-export">⬇ Ergebniskarte für Schulmanager herunterladen (.png)</button>
       </div>
       <div class="feedback" id="export-fb"></div>
@@ -608,11 +751,20 @@
       });
     });
 
+    main.querySelectorAll('[data-doc]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.doc);
+        st.docMarks[idx] = !st.docMarks[idx];
+        st.checked = false; saveState(); renderMain();
+      });
+    });
+
     document.getElementById('btn-check').addEventListener('click', () => {
-      let sA = 0, sB = 0;
+      let sA = 0, sB = 0, sC = 0;
       block.matches.forEach((m, idx) => { if (st.match[idx] === m.answer) sA++; });
       block.clozeParts.forEach(p => { if (typeof p !== 'string' && st.cloze[p.gap] === p.answer) sB++; });
-      st.scoreA = sA; st.scoreB = sB; st.checked = true;
+      block.docLines.forEach((line, idx) => { if ((!!st.docMarks[idx]) === line.isError) sC++; });
+      st.scoreA = sA; st.scoreB = sB; st.scoreC = sC; st.checked = true;
       saveState(); renderMain();
     });
 
@@ -636,23 +788,23 @@
       }
       if (!st.checked) {
         fb.className = 'feedback show bad';
-        fb.textContent = 'Klicke bitte zuerst auf „Teil A und Teil B prüfen“.';
+        fb.textContent = 'Klicke bitte zuerst auf „Teil A, B und C prüfen“.';
         return;
       }
-      if (txt1.length < 35 || txt2.length < 35 || txt3.length < 35) {
+      if (txt1.length < 50 || txt2.length < 50 || txt3.length < 50) {
         fb.className = 'feedback show bad';
-        fb.textContent = 'Bitte formuliere C1, C2 und C3 vollständig aus (jeweils mindestens 35 Zeichen).';
+        fb.textContent = 'Bitte formuliere D1, D2 und D3 ausführlich in ganzen Sätzen aus (jeweils mindestens 50 Zeichen).';
         return;
       }
 
-      downloadResultCard(block, student, st.scoreA, st.scoreB, txt1, txt2, txt3);
+      downloadResultCard(block, student, st.scoreA, st.scoreB, st.scoreC, txt1, txt2, txt3);
       st.exported = true; saveState();
       fb.className = 'feedback show ok';
       fb.textContent = 'Ergebniskarte (.png) wurde gespeichert! Lade sie jetzt direkt im Schulmanager hoch.';
     });
   }
 
-  function downloadResultCard(block, student, scoreA, scoreB, txt1, txt2, txt3) {
+  function downloadResultCard(block, student, scoreA, scoreB, scoreC, txt1, txt2, txt3) {
     const c = document.createElement('canvas');
     c.width = 1100; c.height = 1220;
     const ctx = c.getContext('2d');
@@ -670,14 +822,14 @@
     // Punkte
     ctx.fillStyle = '#dcfce7'; ctx.strokeStyle = '#15803d'; ctx.lineWidth = 3;
     ctx.fillRect(40, 134, 1020, 68); ctx.strokeRect(40, 134, 1020, 68);
-    ctx.fillStyle = '#14532d'; ctx.font = 'bold 24px system-ui, sans-serif';
-    ctx.fillText(`Teil A (Zuordnung): ${scoreA}/6   |   Teil B (Lückentext): ${scoreB}/6   |   Gesamt: ${scoreA + scoreB}/12`, 64, 177);
+    ctx.fillStyle = '#14532d'; ctx.font = 'bold 22px system-ui, sans-serif';
+    ctx.fillText(`A (Zuordnung): ${scoreA}/6  |  B (Lückentext): ${scoreB}/6  |  C (Fehlersuche): ${scoreC}/8  |  Gesamt: ${scoreA + scoreB + scoreC}/20`, 58, 177);
 
-    // Antworten C1, C2, C3
+    // Antworten D1, D2, D3
     const boxes = [
-      ['Antwort C1:', txt1, 224],
-      ['Antwort C2:', txt2, 552],
-      ['Antwort C3:', txt3, 880]
+      ['Antwort D1:', txt1, 224],
+      ['Antwort D2:', txt2, 552],
+      ['Antwort D3:', txt3, 880]
     ];
     boxes.forEach(([lbl, txt, y]) => {
       ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2;
