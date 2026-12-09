@@ -67,7 +67,7 @@
   }
 
   .layout {
-    max-width: 1140px;
+    max-width: 1160px;
     margin: 22px auto;
     padding: 0 16px 40px;
     display: grid;
@@ -149,6 +149,11 @@
   .btn:hover { background: var(--primary-dark); }
   .btn-ok { background: var(--ok); }
   .btn-ok:hover { background: #166534; }
+  .btn-sm {
+    background: #e2e8f0; color: var(--ink); border: 1px solid var(--border);
+    border-radius: 8px; padding: 6px 12px; font-size: 0.86rem; font-weight: 700; cursor: pointer;
+  }
+  .btn-sm:hover { background: #cbd5e1; }
 
   .block-header {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
@@ -174,119 +179,131 @@
     color: var(--primary-dark);
     display: flex;
     align-items: center;
-    gap: 8px;
-  }
-
-  .match-table {
-    width: 100%;
-    border-collapse: collapse;
-  }
-  .match-table tr { border-bottom: 1px solid #e2e8f0; }
-  .match-table tr:last-child { border-bottom: none; }
-  .match-table td { padding: 10px 8px; vertical-align: middle; }
-  .match-table select {
-    width: 100%;
-    min-width: 220px;
-    padding: 8px 10px;
-    border-radius: 8px;
-    border: 2px solid var(--border);
-    font-family: inherit;
-    font-size: 0.94rem;
-    background: #fff;
-  }
-  .match-table select.correct { border-color: var(--ok); background: var(--ok-bg); font-weight: 700; }
-  .match-table select.wrong { border-color: var(--bad); background: var(--bad-bg); }
-
-  .cloze-text {
-    font-size: 1.02rem;
-    line-height: 2.1;
-  }
-  .cloze-text select {
-    padding: 4px 8px;
-    border-radius: 8px;
-    border: 2px solid var(--border);
-    font-family: inherit;
-    font-size: 0.96rem;
-    background: #fff;
-    margin: 0 2px;
-  }
-  .cloze-text select.correct { border-color: var(--ok); background: var(--ok-bg); font-weight: 700; }
-  .cloze-text select.wrong { border-color: var(--bad); background: var(--bad-bg); }
-
-  /* Dokument-Fehlersuche */
-  .doc-sheet {
-    background: #ffffff;
-    border: 2px solid #94a3b8;
-    border-radius: 12px;
-    padding: 14px;
-    box-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.04);
-  }
-  .doc-sheet-title {
-    font-weight: 800;
-    font-size: 1rem;
-    border-bottom: 2px solid #e2e8f0;
-    padding-bottom: 8px;
-    margin-bottom: 10px;
-    display: flex;
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 8px;
   }
+
+  .match-table { width: 100%; border-collapse: collapse; }
+  .match-table tr { border-bottom: 1px solid #e2e8f0; }
+  .match-table tr:last-child { border-bottom: none; }
+  .match-table td { padding: 10px 8px; vertical-align: middle; }
+  .match-table select {
+    width: 100%; min-width: 220px; padding: 8px 10px; border-radius: 8px;
+    border: 2px solid var(--border); font-family: inherit; font-size: 0.94rem; background: #fff;
+  }
+  .match-table select.correct { border-color: var(--ok); background: var(--ok-bg); font-weight: 700; }
+  .match-table select.wrong { border-color: var(--bad); background: var(--bad-bg); }
+
+  .cloze-text { font-size: 1.02rem; line-height: 2.1; }
+  .cloze-text select {
+    padding: 4px 8px; border-radius: 8px; border: 2px solid var(--border);
+    font-family: inherit; font-size: 0.96rem; background: #fff; margin: 0 2px;
+  }
+  .cloze-text select.correct { border-color: var(--ok); background: var(--ok-bg); font-weight: 700; }
+  .cloze-text select.wrong { border-color: var(--bad); background: var(--bad-bg); }
+
+  /* Block 1 Infoblatt */
+  .doc-sheet {
+    background: #ffffff; border: 2px solid #94a3b8; border-radius: 12px; padding: 14px;
+  }
   .doc-line {
-    width: 100%;
-    text-align: left;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 10px 12px;
-    margin-bottom: 7px;
-    border-radius: 10px;
-    border: 2px solid #e2e8f0;
-    background: #f8fafc;
-    font-family: inherit;
-    font-size: 0.95rem;
-    color: var(--ink);
-    cursor: pointer;
-    transition: border-color 0.12s, background 0.12s;
+    width: 100%; text-align: left; display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; padding: 10px 12px; margin-bottom: 7px; border-radius: 10px;
+    border: 2px solid #e2e8f0; background: #f8fafc; font-family: inherit; font-size: 0.95rem;
+    color: var(--ink); cursor: pointer;
   }
-  .doc-line:hover { border-color: var(--primary); }
-  .doc-line.marked {
-    border-color: var(--warn);
-    background: var(--warn-bg);
-    font-weight: 600;
-  }
+  .doc-line.marked { border-color: var(--warn); background: var(--warn-bg); font-weight: 600; }
   .doc-line.res-ok { border-color: var(--ok); background: var(--ok-bg); }
   .doc-line.res-bad { border-color: var(--bad); background: var(--bad-bg); }
   .doc-tag {
-    font-size: 0.8rem;
-    font-weight: 700;
-    padding: 2px 8px;
-    border-radius: 999px;
-    background: rgba(15,23,42,0.08);
-    flex-shrink: 0;
+    font-size: 0.8rem; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+    background: rgba(15,23,42,0.08); flex-shrink: 0;
+  }
+
+  /* Echtes DIN-A4 Dokument mit Kasten-Markierung (Block 2-4) */
+  .doc-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+    padding: 10px 12px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 10px;
+    font-size: 0.92rem;
+  }
+
+  .doc-stage {
+    position: relative;
+    width: 100%;
+    max-width: 780px;
+    margin: 0 auto;
+    border: 2px solid #64748b;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.12);
+    touch-action: none;
+    user-select: none;
+    cursor: crosshair;
+  }
+  .doc-stage img {
+    display: block;
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+  }
+  .mark-box {
+    position: absolute;
+    border: 3px solid #dc2626;
+    background: rgba(220, 38, 38, 0.14);
+    border-radius: 6px;
+    pointer-events: none;
+  }
+  .mark-box.hit {
+    border-color: #16a34a;
+    background: rgba(22, 163, 74, 0.18);
+  }
+  .mark-box.miss {
+    border-color: #dc2626;
+    background: rgba(220, 38, 38, 0.22);
+  }
+  .mark-box.draft {
+    border-style: dashed;
+    border-color: #2563eb;
+    background: rgba(37, 99, 235, 0.15);
+  }
+  .mark-del {
+    position: absolute;
+    top: -11px;
+    right: -11px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    background: #0f172a;
+    color: #fff;
+    font-size: 13px;
+    line-height: 18px;
+    text-align: center;
+    font-weight: 800;
+    cursor: pointer;
+    pointer-events: auto;
+    padding: 0;
   }
 
   .case-info {
-    background: #eff6ff;
-    border-left: 5px solid var(--primary);
-    border-radius: 10px;
-    padding: 14px 16px;
-    margin-bottom: 14px;
-    font-size: 0.97rem;
+    background: #eff6ff; border-left: 5px solid var(--primary); border-radius: 10px;
+    padding: 14px 16px; margin-bottom: 14px; font-size: 0.97rem;
   }
-
   .case-q { margin: 12px 0 6px; font-weight: 700; }
 
   textarea {
-    width: 100%;
-    min-height: 92px;
-    padding: 11px;
-    border-radius: 10px;
-    border: 2px solid var(--border);
-    font-family: inherit;
-    font-size: 0.96rem;
-    resize: vertical;
+    width: 100%; min-height: 92px; padding: 11px; border-radius: 10px;
+    border: 2px solid var(--border); font-family: inherit; font-size: 0.96rem; resize: vertical;
   }
 
   .feedback {
@@ -321,7 +338,7 @@
       <strong>Ablauf pro Block:</strong><br>
       1. Namen oben eintragen.<br>
       2. Block per Codewort freischalten.<br>
-      3. Teil A, Teil B und Fehlersuche (Teil C) prüfen.<br>
+      3. Teil A, Teil B und Teil C (Dokument-Fehlersuche) prüfen.<br>
       4. Teil D (Fallanalyse) schreiben und Ergebniskarte (.png) im Schulmanager hochladen.
     </p>
   </aside>
@@ -331,8 +348,191 @@
 
 <script>
 (function() {
-  const STORAGE_KEY = 'wr9c_distanz_wiederholung_v4';
+  const STORAGE_KEY = 'wr9c_distanz_wiederholung_v5';
 
+  // ==================== DOKUMENT-GRAFIKEN GENERIEREN (840 x 1040) ====================
+  function buildBewerbungDoc() {
+    const c = document.createElement('canvas');
+    c.width = 840; c.height = 1040;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 840, 1040);
+
+    // Briefkopf
+    ctx.fillStyle = '#1e293b'; ctx.font = 'bold 17px system-ui, sans-serif';
+    ctx.fillText('Max Muster · Schulweg 4 · 85354 Freising', 50, 62);
+    ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(50, 76); ctx.lineTo(540, 76); ctx.stroke();
+
+    // Foto oben rechts (FEHLER 1: Strand-Selfie!)
+    ctx.fillStyle = '#bae6fd'; ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2;
+    ctx.fillRect(585, 55, 195, 200); ctx.strokeRect(585, 55, 195, 200);
+    // Sonne & Meer
+    ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(735, 95, 24, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#0284c7'; ctx.fillRect(587, 195, 191, 58);
+    // Strichmännchen mit Sonnenbrille
+    ctx.fillStyle = '#fed7aa'; ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(682, 145, 34, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(658, 134, 21, 12); ctx.fillRect(685, 134, 21, 12);
+    ctx.beginPath(); ctx.arc(682, 156, 12, 0.2, Math.PI - 0.2); ctx.stroke();
+    ctx.fillStyle = '#0f172a'; ctx.font = 'bold 14px system-ui, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('Strand-Selfie.jpg', 682, 236);
+    ctx.textAlign = 'left';
+
+    // Empfänger
+    ctx.fillStyle = '#0f172a'; ctx.font = '17px system-ui, sans-serif';
+    ctx.fillText('Medienhaus Bunt GmbH', 50, 135);
+    ctx.fillText('z. Hd. Frau Weber', 50, 160);
+    ctx.fillText('Hauptstraße 12', 50, 185);
+    ctx.fillText('85354 Freising', 50, 210);
+
+    // Betreff (korrekt)
+    ctx.font = 'bold 19px system-ui, sans-serif';
+    ctx.fillText('Bewerbung um einen Ausbildungsplatz zum Mediengestalter', 50, 285);
+
+    // Anrede (FEHLER 2: Sehr geehrte Damen und Herren trotz Frau Weber!)
+    ctx.font = '18px system-ui, sans-serif';
+    ctx.fillText('Sehr geehrte Damen und Herren,', 50, 342);
+
+    // Haupttext (FEHLER 3: Umgangssprache + Rechtschreibfehler)
+    ctx.fillText('ich wil mich hirmit bei euch bewerben, weil ich mega bock auf', 50, 398);
+    ctx.fillText('Mediengestaltung hab und eh oft am PC zocke.', 50, 428);
+
+    // Korrekter Mittelteil
+    ctx.fillText('In meinem einwöchigen Schulpraktikum habe ich bereits erste', 50, 478);
+    ctx.fillText('Erfahrungen mit Bildbearbeitung und Teamarbeit gesammelt.', 50, 508);
+
+    // Schlussformel (FEHLER 4: Kumpelhaft + keine Unterschrift)
+    ctx.fillText('Bis dann, LG Max', 50, 568);
+
+    // Trennlinie zum Lebenslauf-Ausschnitt
+    ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(50, 622); ctx.lineTo(790, 622); ctx.stroke();
+
+    ctx.fillStyle = '#1e3a8a'; ctx.font = 'bold 20px system-ui, sans-serif';
+    ctx.fillText('Lebenslauf (Ausschnitt)', 50, 665);
+
+    ctx.fillStyle = '#0f172a'; ctx.font = '17px system-ui, sans-serif';
+    ctx.fillText('Name:', 50, 710); ctx.fillText('Max Muster, geb. 14.05.2010 in Freising', 230, 710);
+    ctx.fillText('09/2016 – 07/2020:', 50, 748); ctx.fillText('Grundschule Freising', 230, 748);
+
+    // Lücke im Lebenslauf (FEHLER 5)
+    ctx.fillStyle = '#0f172a'; ctx.font = 'bold 17px system-ui, sans-serif';
+    ctx.fillText('09/2020 – 07/2025:', 50, 796);
+    ctx.fillText('??? (keine Angabe)', 230, 796);
+
+    ctx.font = '17px system-ui, sans-serif';
+    ctx.fillText('ab 09/2025:', 50, 844); ctx.fillText('10. Klasse Realschule (Abschluss voraussichtlich 07/2026)', 230, 844);
+    ctx.fillText('Anlagen:', 50, 902); ctx.fillText('Kopien der letzten beiden Schulzeugnisse, Praktikumsnachweis', 230, 902);
+
+    return c.toDataURL('image/png');
+  }
+
+  function buildVertragDoc() {
+    const c = document.createElement('canvas');
+    c.width = 840; c.height = 1040;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 840, 1040);
+
+    ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 3;
+    ctx.strokeRect(28, 28, 784, 984);
+
+    // Titelkopf
+    ctx.fillStyle = '#0f172a'; ctx.font = 'bold 24px system-ui, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('BERUFSAUSBILDUNGSVERTRAG', 420, 80);
+    ctx.font = '16px system-ui, sans-serif';
+    ctx.fillText('Zwischen Autohaus Huber GmbH (Ausbildender) und Max Muster, 15 Jahre (Auszubildender)', 420, 114);
+    ctx.textAlign = 'left';
+
+    ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(50, 134); ctx.lineTo(790, 134); ctx.stroke();
+
+    const paras = [
+      { y: 175, title: '§ 1 Ausbildungsdauer (Korrekt / Prüfen)', l1: 'Die Ausbildungszeit beträgt 3 Jahre und beginnt am 01.09.2026.' },
+      { y: 270, title: '§ 2 Probezeit', l1: 'Die Probezeit beträgt 6 Monate. Während der Probezeit gilt eine Kündigungsfrist von 4 Wochen.' },
+      { y: 375, title: '§ 3 Form der Kündigung', l1: 'Eine Kündigung dieses Vertrags ist auch mündlich oder per WhatsApp gültig.' },
+      { y: 480, title: '§ 4 Ausbildungsmittel', l1: 'Werkzeuge, Arbeitskleidung und Fachbücher kauft der Auszubildende auf eigene Kosten.' },
+      { y: 585, title: '§ 5 Berufsschule', l1: 'Für den Besuch der Berufsschule wird der Auszubildende unter Fortzahlung der Vergütung freigestellt.' },
+      { y: 690, title: '§ 6 Ausbildungsnachweis', l1: 'Das Führen eines Ausbildungsnachweises (Berichtsheft) ist für den Auszubildenden freiwillig.' },
+      { y: 795, title: '§ 7 Ausbildungsvergütung', l1: 'Im ersten Ausbildungsjahr wird keine Vergütung gezahlt; erst ab dem zweiten Jahr gibt es Lohn.' }
+    ];
+
+    paras.forEach(p => {
+      ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.5;
+      ctx.fillRect(50, p.y - 24, 740, 82); ctx.strokeRect(50, p.y - 24, 740, 82);
+      ctx.fillStyle = '#1e3a8a'; ctx.font = 'bold 17px system-ui, sans-serif';
+      ctx.fillText(p.title.replace(' (Korrekt / Prüfen)', ''), 66, p.y + 2);
+      ctx.fillStyle = '#0f172a'; ctx.font = '16px system-ui, sans-serif';
+      ctx.fillText(p.l1, 66, p.y + 34);
+    });
+
+    // Unterschriften
+    ctx.strokeStyle = '#334155'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(70, 955); ctx.lineTo(340, 955); ctx.moveTo(490, 955); ctx.lineTo(760, 955); ctx.stroke();
+    ctx.fillStyle = '#475569'; ctx.font = '14px system-ui, sans-serif';
+    ctx.fillText('Unterschrift Ausbildender', 70, 978);
+    ctx.fillText('Unterschrift Auszubildender und Erziehungsberechtigte', 490, 978);
+
+    return c.toDataURL('image/png');
+  }
+
+  function buildDienstplanDoc() {
+    const c = document.createElement('canvas');
+    c.width = 840; c.height = 1040;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 840, 1040);
+
+    ctx.fillStyle = '#1e3a8a'; ctx.fillRect(0, 0, 840, 115);
+    ctx.fillStyle = '#ffffff'; ctx.font = 'bold 25px system-ui, sans-serif';
+    ctx.fillText('WOCHEN-DIENSTPLAN & URLAUBSREGELUNG', 48, 52);
+    ctx.font = '18px system-ui, sans-serif';
+    ctx.fillText('Mitarbeiter: Max Muster (15 Jahre)   |   Betrieb: Autohaus Huber', 48, 88);
+
+    const rows = [
+      ['Wochentag', 'Arbeitszeit', 'Pause', 'Netto-Arbeitszeit / Hinweis'],
+      ['Montag', '08:00 – 17:00 Uhr', '60 Minuten', '8,0 Stunden (Werkstatt)'],
+      ['Dienstag', '07:00 – 16:30 Uhr', '30 Minuten', '9,0 Stunden (Werkstatt)'],
+      ['Mittwoch', '08:00 – 14:00 Uhr', '30 Minuten', '5,5 Stunden (Werkstatt)'],
+      ['Donnerstag', '13:00 – 21:30 Uhr', '60 Minuten', '7,5 Stunden (Spätschicht)'],
+      ['Freitag', '08:00 – 15:25 Uhr', '25 Minuten', '7,0 Stunden (Werkstatt)'],
+      ['Samstag', 'frei', '–', 'Kein Arbeitseinsatz'],
+      ['Sonntag', '09:00 – 13:00 Uhr', '0 Minuten', '4,0 Stunden (Sonderdienst Werkstatt)']
+    ];
+
+    const startY = 155;
+    const rowH = 84;
+    rows.forEach((r, idx) => {
+      const y = startY + idx * rowH;
+      ctx.fillStyle = idx === 0 ? '#e2e8f0' : (idx % 2 === 1 ? '#ffffff' : '#f8fafc');
+      ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.5;
+      ctx.fillRect(48, y, 744, rowH); ctx.strokeRect(48, y, 744, rowH);
+
+      ctx.fillStyle = '#0f172a';
+      ctx.font = idx === 0 ? 'bold 17px system-ui, sans-serif' : '16.5px system-ui, sans-serif';
+      ctx.fillText(r[0], 64, y + 48);
+      ctx.fillText(r[1], 210, y + 48);
+      ctx.fillText(r[2], 425, y + 48);
+      ctx.fillText(r[3], 560, y + 48);
+    });
+
+    // Urlaubs-Kasten unten (FEHLER 5)
+    ctx.fillStyle = '#f8fafc'; ctx.strokeStyle = '#475569'; ctx.lineWidth = 2;
+    ctx.fillRect(48, 860, 744, 105); ctx.strokeRect(48, 860, 744, 105);
+    ctx.fillStyle = '#1e3a8a'; ctx.font = 'bold 18px system-ui, sans-serif';
+    ctx.fillText('Urlaubsregelung laut Ausbildungsvertrag:', 68, 900);
+    ctx.fillStyle = '#0f172a'; ctx.font = '18px system-ui, sans-serif';
+    ctx.fillText('Der 15-jährige Max erhält einen gesetzlichen Jahresurlaub von 25 Werktagen.', 68, 938);
+
+    return c.toDataURL('image/png');
+  }
+
+  const DOC_IMAGES = {
+    2: buildBewerbungDoc(),
+    3: buildVertragDoc(),
+    4: buildDienstplanDoc()
+  };
+
+  // ==================== INHALTSDATEN DER 4 BLÖCKE ====================
   const BLOCKS = [
     {
       id: 1,
@@ -341,15 +541,9 @@
       title: 'Arbeitslosigkeit und Bildungswege',
       partATitle: 'Teil A: 6 Fälle fachlich zuordnen (Achtung: 3 Störbegriffe!)',
       matchOptions: [
-        'Duale Berufsausbildung',
-        'Fachoberschule',
-        'Berufsfachschule',
-        'Strukturelle Arbeitslosigkeit',
-        'Saisonale Arbeitslosigkeit',
-        'Konjunkturelle Arbeitslosigkeit',
-        'Schulpflichtverlängerung',
-        'Renteneintritt',
-        'Vollzeitstudium'
+        'Duale Berufsausbildung', 'Fachoberschule', 'Berufsfachschule',
+        'Strukturelle Arbeitslosigkeit', 'Saisonale Arbeitslosigkeit', 'Konjunkturelle Arbeitslosigkeit',
+        'Schulpflichtverlängerung', 'Renteneintritt', 'Vollzeitstudium'
       ],
       matches: [
         { text: '1. Lisa erlernt nach der Realschule einen Beruf im Ausbildungsbetrieb und besucht zusätzlich die Berufsschule.', answer: 'Duale Berufsausbildung' },
@@ -369,6 +563,7 @@
         ' senkt das Risiko deutlich. In der dualen Ausbildung wechseln sich Betrieb und ', { gap: 4, answer: 'Berufsschule' },
         ' ab; an der Fachoberschule erreicht man dagegen die ', { gap: 5, answer: 'Fachhochschulreife' }, '.'
       ],
+      docMode: 'lines',
       docTitle: 'Infoblatt: Wege nach der Realschule & Arbeitsmarkt',
       docLines: [
         { text: '1. Mit dem Realschulabschluss steht nur noch eine einzige Berufsausbildung offen.', isError: true },
@@ -378,9 +573,8 @@
         { text: '5. Arbeitslosigkeit hat für den Staat keine Folgen, da keine Steuern verloren gehen.', isError: true },
         { text: '6. In der dualen Ausbildung lernen Jugendliche gleichzeitig im Betrieb und in der Berufsschule.', isError: false },
         { text: '7. An einer Berufsfachschule erhält man immer genau dieselbe Ausbildungsvergütung wie im Handwerk.', isError: true },
-        { text: '8. Langzeitarbeitslosigkeit kann auch das Selbstwertgefühl und soziale Kontakte belasten.', isError: true }
+        { text: '8. Nach einem Realschulabschluss kann man grundsätzlich keine duale Berufsausbildung mehr beginnen.', isError: true }
       ],
-      // Korrektur: Zeile 8 ist faktisch wahr! Machen wir sie klar falsch, damit exakt 5 Fehler drin sind:
       partCTitle: 'Teil D: Fallanalyse zu Max und Lisa',
       caseInfo: '<strong>Ausgangsfall:</strong> Max’ Onkel verliert seine Stelle als Kassierer, weil der Supermarkt dauerhaft auf Selbstbedienungskassen umstellt. Gleichzeitig steht Lisa nach der 10. Klasse vor der Entscheidung zwischen einer dualen Berufsausbildung und der Fachoberschule.',
       caseQ1: 'D1. Ordne die Arbeitslosigkeit von Max’ Onkel einer Ursache zu und nenne je zwei persönliche sowie zwei gesellschaftliche Folgen von Arbeitslosigkeit.',
@@ -394,15 +588,9 @@
       title: 'Anforderungsprofile und Bewerbung',
       partATitle: 'Teil A: Kompetenzen und Bewerbungsschritte zuordnen (mit Störbegriffen)',
       matchOptions: [
-        'Fachliche Kompetenz',
-        'Persönliche Kompetenz',
-        'Soziale Kompetenz',
-        'Stellenausschreibung',
-        'Vorauswahl der Unterlagen',
-        'Vorstellungsgespräch',
-        'Kündigungsfrist',
-        'Betriebsratssitzung',
-        'Gehaltsabrechnung'
+        'Fachliche Kompetenz', 'Persönliche Kompetenz', 'Soziale Kompetenz',
+        'Stellenausschreibung', 'Vorauswahl der Unterlagen', 'Vorstellungsgespräch',
+        'Kündigungsfrist', 'Betriebsratssitzung', 'Gehaltsabrechnung'
       ],
       matches: [
         { text: '1. Sicherer Umgang mit Tabellenkalkulation und Bildbearbeitungsprogrammen.', answer: 'Fachliche Kompetenz' },
@@ -422,16 +610,14 @@
         ' und Kopien der wichtigsten ', { gap: 4, answer: 'Zeugnisse' },
         '. Im Auswahlverfahren prüft das Unternehmen die fachliche und persönliche ', { gap: 5, answer: 'Eignung' }, ' der Bewerber.'
       ],
-      docTitle: 'Dokument: Entwurf von Max’ Bewerbung (Anschreiben & Lebenslauf)',
-      docLines: [
-        { text: '1. Betreff im Anschreiben: „Bewerbung um einen Ausbildungsplatz zum Kaufmann für Büromanagement“', isError: false },
-        { text: '2. Anrede: „Sehr geehrte Damen und Herren,“ (obwohl in der Anzeige „Ansprechpartner: Frau Weber“ steht).', isError: true },
-        { text: '3. Schlusssatz: „Jo, würde mich mega freuen, wenn Sie mich nehmen! LG Max“', isError: true },
-        { text: '4. Lebenslauf: Tabellarische Darstellung der Schulbildung mit genauen Jahreszahlen.', isError: false },
-        { text: '5. Bewerbungsfoto: Selfie vom Strand mit Sonnenbrille und Eis in der Hand.', isError: true },
-        { text: '6. Anlagen: Kopien der letzten beiden Schulzeugnisse und eine Praktikumsbescheinigung.', isError: false },
-        { text: '7. Datum und Unterschrift im Anschreiben wurden komplett weggelassen.', isError: true },
-        { text: '8. Im Anschreiben stehen vier deutliche Rechtschreib- und Tippfehler.', isError: true }
+      docMode: 'canvas',
+      docTitle: 'Bewerbungs-Check: Ziehe rote Kästen über genau 5 Fehler!',
+      docZones: [
+        { name: 'Strand-Selfie', x: 68, y: 4, w: 26, h: 22 },
+        { name: 'Falsche Anrede', x: 5, y: 29, w: 45, h: 6 },
+        { name: 'Rechtschreibung/Umgangssprache', x: 5, y: 35, w: 72, h: 9 },
+        { name: 'Unpassender Schluss/Unterschrift', x: 5, y: 51, w: 30, h: 6 },
+        { name: 'Lücke im Lebenslauf', x: 5, y: 73, w: 62, h: 6 }
       ],
       partCTitle: 'Teil D: Stellenanzeige und Bewerbungscheck',
       caseInfo: '<strong>Stellenanzeige (Auszug):</strong> <em>„Ausbildung in der Mediengestaltung: Wir erwarten gute Deutsch- und Englischkenntnisse, Grundkenntnisse in Grafikprogrammen, Pünktlichkeit, Kreativität, Teamgeist und freundlichen Kundenkontakt.“</em><br><strong>Situation:</strong> Max bewirbt sich, erhält aber nach dem Gespräch eine Absage, weil er die Firma nicht kannte und unvorbereitet wirkte.',
@@ -464,16 +650,14 @@
         ' erfolgen. Nach der Probezeit kann der Auszubildende ordentlich mit einer Frist von ', { gap: 4, answer: 'vier Wochen' },
         ' kündigen, wenn er den Beruf aufgibt oder wechselt. Der Betrieb darf nach der Probezeit nur noch aus einem ', { gap: 5, answer: 'wichtigen Grund' }, ' fristlos kündigen.'
       ],
-      docTitle: 'Dokument: Entwurf eines Berufsausbildungsvertrags',
-      docLines: [
-        { text: '§ 1 Die Ausbildungszeit beträgt drei Jahre und beginnt am 1. September.', isError: false },
-        { text: '§ 2 Die Probezeit beträgt sechs Monate.', isError: true },
-        { text: '§ 3 Während der Probezeit gilt für den Auszubildenden eine Kündigungsfrist von vier Wochen.', isError: true },
-        { text: '§ 4 Eine Kündigung nach diesem Vertrag kann auch per WhatsApp oder mündlich erfolgen.', isError: true },
-        { text: '§ 5 Der Ausbildende zahlt dem Auszubildenden eine monatliche Ausbildungsvergütung.', isError: false },
-        { text: '§ 6 Werkzeuge und Fachbücher für die Ausbildung muss der Auszubildende komplett selbst bezahlen.', isError: true },
-        { text: '§ 7 Für den Besuch der Berufsschule wird der Auszubildende vom Betrieb freigestellt.', isError: false },
-        { text: '§ 8 Der Auszubildende ist nicht verpflichtet, ein Berichtsheft zu führen.', isError: true }
+      docMode: 'canvas',
+      docTitle: 'Vertrags-Check: Ziehe rote Kästen über die 5 rechtswidrigen Klauseln!',
+      docZones: [
+        { name: '§ 2 Probezeit', x: 5, y: 23, w: 90, h: 9 },
+        { name: '§ 3 Form der Kündigung', x: 5, y: 33, w: 90, h: 9 },
+        { name: '§ 4 Ausbildungsmittel', x: 5, y: 43, w: 90, h: 9 },
+        { name: '§ 6 Berichtsheft', x: 5, y: 63, w: 90, h: 9 },
+        { name: '§ 7 Vergütung', x: 5, y: 73, w: 90, h: 9 }
       ],
       partCTitle: 'Teil D: Zwei Rechtsfälle für Max und Lisa',
       caseInfo: '<strong>Fall A:</strong> Max ist im 2. Monat seiner Probezeit und merkt, dass der Beruf nicht zu ihm passt. Sein Chef behauptet, Max müsse 4 Wochen Kündigungsfrist einhalten und einen wichtigen Grund angeben.<br><strong>Fall B:</strong> Lisa ist im 2. Ausbildungsjahr (nach der Probezeit). Sie möchte kündigen, weil ein anderer Betrieb für genau denselben Ausbildungsberuf 150 € mehr Vergütung bietet.',
@@ -506,16 +690,14 @@
         '. Die Beschäftigung ist in der Regel nur zwischen 6:00 Uhr und ', { gap: 4, answer: '20:00 Uhr' },
         ' zulässig. Wer zu Beginn des Kalenderjahres noch nicht 16 Jahre alt ist, hat Anspruch auf mindestens ', { gap: 5, answer: '30 Werktage' }, ' Urlaub.'
       ],
-      docTitle: 'Dokument: Arbeits- und Urlaubsplan für den 15-jährigen Max (Kfz-Werkstatt)',
-      docLines: [
-        { text: '1. Montag: Arbeitszeit von 08:00 bis 17:00 Uhr mit 60 Minuten Pause.', isError: false },
-        { text: '2. Dienstag: Arbeitszeit von 07:00 bis 16:30 Uhr mit nur 30 Minuten Pause (= 9 Stunden Arbeit).', isError: true },
-        { text: '3. Mittwoch: Arbeitszeit von 08:00 bis 14:00 Uhr mit 30 Minuten Pause (= 5,5 Stunden Arbeit).', isError: false },
-        { text: '4. Donnerstag: Spätschicht von 13:00 bis 21:30 Uhr.', isError: true },
-        { text: '5. Freitag: 7 Stunden Arbeitszeit mit nur 25 Minuten Pause.', isError: true },
-        { text: '6. Sonntag: Regelmäßige 4-Stunden-Schicht in der Kfz-Werkstatt.', isError: true },
-        { text: '7. Berufsschultag: Max wird für den Unterricht vollständig freigestellt.', isError: false },
-        { text: '8. Jahresurlaub: Der 15-jährige Max erhält laut Plan 25 Werktage Urlaub.', isError: true }
+      docMode: 'canvas',
+      docTitle: 'Dienstplan-Check: Ziehe rote Kästen über die 5 Verstöße gegen das JArbSchG!',
+      docZones: [
+        { name: 'Dienstag (9 Std. / 30 Min. Pause)', x: 5, y: 31, w: 90, h: 8 },
+        { name: 'Donnerstag (bis 21:30 Uhr)', x: 5, y: 47, w: 90, h: 8 },
+        { name: 'Freitag (25 Min. Pause)', x: 5, y: 55, w: 90, h: 8 },
+        { name: 'Sonntag (Sonntagsarbeit)', x: 5, y: 71, w: 90, h: 8 },
+        { name: 'Jahresurlaub (25 Werktage)', x: 5, y: 82, w: 90, h: 11 }
       ],
       partCTitle: 'Teil D: Dienstplan-Prüfung für den 15-jährigen Max',
       caseInfo: '<strong>Aufgabe für Max’ Betrieb:</strong> Du sollst den fehlerhaften Dienstplan aus Teil C für die Geschäftsführung auswerten und einen neuen, rechtssicheren Wochenplan erstellen.',
@@ -524,14 +706,6 @@
       caseQ3: 'D3. Erstelle für den 15-jährigen Max einen gesetzeskonformen Arbeitszeit- und Urlaubsvorschlag (Uhrzeit von–bis, Pausenlänge, Wochenstunden und Urlaubstage).'
     }
   ];
-
-  // Fix Block 1 Zeile 8: Muss eindeutig falsch sein (5 Fehler, 3 korrekt)
-  BLOCKS[0].docLines[7] = {
-    text: '8. Nach einem Realschulabschluss kann man grundsätzlich keine duale Berufsausbildung mehr beginnen.',
-    isError: true
-  };
-  // Und Zeile 7 in Block 1 korrigieren, damit genau 5 Fehler drin sind:
-  // Fehler: 1, 3, 5, 7, 8 -> 5 Fehler; Korrekt: 2, 4, 6 -> 3 korrekt. Passt exakt!
 
   let state = loadState();
   let activeId = state.activeId || 1;
@@ -546,10 +720,10 @@
       name: '',
       activeId: 1,
       blocks: {
-        1: { unlocked: false, match: {}, cloze: {}, docMarks: {}, checked: false, scoreA: 0, scoreB: 0, scoreC: 0, text1: '', text2: '', text3: '', exported: false, remaining: 1020 },
-        2: { unlocked: false, match: {}, cloze: {}, docMarks: {}, checked: false, scoreA: 0, scoreB: 0, scoreC: 0, text1: '', text2: '', text3: '', exported: false, remaining: 1020 },
-        3: { unlocked: false, match: {}, cloze: {}, docMarks: {}, checked: false, scoreA: 0, scoreB: 0, scoreC: 0, text1: '', text2: '', text3: '', exported: false, remaining: 1020 },
-        4: { unlocked: false, match: {}, cloze: {}, docMarks: {}, checked: false, scoreA: 0, scoreB: 0, scoreC: 0, text1: '', text2: '', text3: '', exported: false, remaining: 1020 }
+        1: { unlocked: false, match: {}, cloze: {}, docMarks: {}, boxes: [], checked: false, scoreA: 0, scoreB: 0, scoreC: 0, text1: '', text2: '', text3: '', exported: false, remaining: 1020 },
+        2: { unlocked: false, match: {}, cloze: {}, docMarks: {}, boxes: [], checked: false, scoreA: 0, scoreB: 0, scoreC: 0, text1: '', text2: '', text3: '', exported: false, remaining: 1020 },
+        3: { unlocked: false, match: {}, cloze: {}, docMarks: {}, boxes: [], checked: false, scoreA: 0, scoreB: 0, scoreC: 0, text1: '', text2: '', text3: '', exported: false, remaining: 1020 },
+        4: { unlocked: false, match: {}, cloze: {}, docMarks: {}, boxes: [], checked: false, scoreA: 0, scoreB: 0, scoreC: 0, text1: '', text2: '', text3: '', exported: false, remaining: 1020 }
       }
     };
   }
@@ -580,6 +754,36 @@
     }, 1000);
   }
 
+  function boxOverlapsZone(box, zone) {
+    const cx = box.x + box.w / 2;
+    const cy = box.y + box.h / 2;
+    const centerInside = cx >= zone.x && cx <= zone.x + zone.w && cy >= zone.y && cy <= zone.y + zone.h;
+    if (centerInside) return true;
+    const ix1 = Math.max(box.x, zone.x);
+    const iy1 = Math.max(box.y, zone.y);
+    const ix2 = Math.min(box.x + box.w, zone.x + zone.w);
+    const iy2 = Math.min(box.y + box.h, zone.y + zone.h);
+    if (ix2 <= ix1 || iy2 <= iy1) return false;
+    const interArea = (ix2 - ix1) * (iy2 - iy1);
+    const zoneArea = zone.w * zone.h;
+    return interArea >= zoneArea * 0.25;
+  }
+
+  function evaluateCanvasBoxes(block, boxes) {
+    const matchedZones = new Set();
+    const boxResults = boxes.map(box => {
+      let hitIdx = -1;
+      block.docZones.forEach((z, zi) => {
+        if (boxOverlapsZone(box, z)) {
+          hitIdx = zi;
+          matchedZones.add(zi);
+        }
+      });
+      return hitIdx >= 0;
+    });
+    return { score: matchedZones.size, boxResults };
+  }
+
   function renderSidebar() {
     const doneCount = Object.values(state.blocks).filter(b => b.exported).length;
     document.getElementById('overall-progress').textContent = `${doneCount} / 4 Blöcke erledigt`;
@@ -588,8 +792,10 @@
     nav.innerHTML = BLOCKS.map(b => {
       const st = state.blocks[b.id];
       const cls = ['block-nav', activeId === b.id ? 'active' : '', st.unlocked ? 'unlocked' : '', st.exported ? 'done' : ''].join(' ');
+      const maxC = b.docMode === 'lines' ? 8 : 5;
+      const maxTotal = 12 + maxC;
       const total = (st.scoreA || 0) + (st.scoreB || 0) + (st.scoreC || 0);
-      const statusText = st.exported ? `Abgabe bereit · ${total}/20` : (st.unlocked ? 'Freigeschaltet' : 'Gesperrt (Code nötig)');
+      const statusText = st.exported ? `Abgabe bereit · ${total}/${maxTotal}` : (st.unlocked ? 'Freigeschaltet' : 'Gesperrt (Code nötig)');
       return `
         <button class="${cls}" data-open="${b.id}">
           <div class="block-badge">${st.exported ? '✓' : b.id}</div>
@@ -666,24 +872,55 @@
       return `<select data-cloze="${p.gap}" class="${cls}">${opts}</select>`;
     }).join('');
 
-    // Teil C (Fehlersuche am Dokument)
-    const markedCount = Object.values(st.docMarks || {}).filter(Boolean).length;
-    const docHtml = block.docLines.map((line, idx) => {
-      const isMarked = !!st.docMarks[idx];
-      let cls = 'doc-line';
-      let tag = isMarked ? 'Fehler markiert' : 'Anklicken falls falsch';
-      if (st.checked) {
-        const correctChoice = (isMarked === line.isError);
-        cls += correctChoice ? ' res-ok' : ' res-bad';
-        if (line.isError && isMarked) tag = '✓ Fehler gefunden';
-        else if (line.isError && !isMarked) tag = '✗ Übersehener Fehler';
-        else if (!line.isError && isMarked) tag = '✗ War eigentlich richtig';
-        else tag = '✓ Richtig belassen';
-      } else if (isMarked) {
-        cls += ' marked';
-      }
-      return `<button type="button" class="${cls}" data-doc="${idx}"><span>${line.text}</span><span class="doc-tag">${tag}</span></button>`;
-    }).join('');
+    // Teil C
+    let partCHtml = '';
+    const maxC = block.docMode === 'lines' ? 8 : 5;
+    if (block.docMode === 'lines') {
+      const markedCount = Object.values(st.docMarks || {}).filter(Boolean).length;
+      const docHtml = block.docLines.map((line, idx) => {
+        const isMarked = !!st.docMarks[idx];
+        let cls = 'doc-line';
+        let tag = isMarked ? 'Fehler markiert' : 'Anklicken falls falsch';
+        if (st.checked) {
+          const correctChoice = (isMarked === line.isError);
+          cls += correctChoice ? ' res-ok' : ' res-bad';
+          if (line.isError && isMarked) tag = '✓ Fehler gefunden';
+          else if (line.isError && !isMarked) tag = '✗ Übersehener Fehler';
+          else if (!line.isError && isMarked) tag = '✗ War eigentlich richtig';
+          else tag = '✓ Richtig belassen';
+        } else if (isMarked) {
+          cls += ' marked';
+        }
+        return `<button type="button" class="${cls}" data-doc="${idx}"><span>${line.text}</span><span class="doc-tag">${tag}</span></button>`;
+      }).join('');
+      partCHtml = `
+        <div class="part-box">
+          <h3 class="part-title"><span>Teil C: Fehlersuche am Dokument (Finde genau 5 versteckte Fehler!)</span><span class="hint">Markiert: ${markedCount} / 5</span></h3>
+          <div class="doc-sheet">${docHtml}</div>
+        </div>`;
+    } else {
+      const boxes = st.boxes || [];
+      const evalRes = st.checked ? evaluateCanvasBoxes(block, boxes) : null;
+      const boxesHtml = boxes.map((b, bi) => {
+        let cls = 'mark-box';
+        if (evalRes) cls += evalRes.boxResults[bi] ? ' hit' : ' miss';
+        return `<div class="${cls}" style="left:${b.x}%; top:${b.y}%; width:${b.w}%; height:${b.h}%;"><button type="button" class="mark-del" data-del-box="${bi}" title="Kasten entfernen">×</button></div>`;
+      }).join('');
+
+      partCHtml = `
+        <div class="part-box">
+          <h3 class="part-title"><span>Teil C: ${block.docTitle}</span><span class="hint">Kästen: ${boxes.length} / 7</span></h3>
+          <div class="doc-toolbar">
+            <span><strong>So geht’s:</strong> Halte die Maustaste (oder den Finger) gedrückt und ziehe über jeden Fehler einen roten Kasten.</span>
+            <button type="button" class="btn-sm" id="btn-clear-boxes">Alle Kästen löschen</button>
+          </div>
+          <div class="doc-stage" id="doc-stage">
+            <img src="${DOC_IMAGES[block.id]}" alt="${block.docTitle}">
+            ${boxesHtml}
+          </div>
+          <div class="feedback" id="box-warn"></div>
+        </div>`;
+    }
 
     main.innerHTML = `
       <div class="block-header">
@@ -701,21 +938,12 @@
         <div class="cloze-text">${clozeHtml}</div>
       </div>
 
-      <div class="part-box">
-        <h3 class="part-title">Teil C: Fehlersuche am Dokument (Finde genau 5 versteckte Fehler!)</h3>
-        <div class="doc-sheet">
-          <div class="doc-sheet-title">
-            <span>${block.docTitle}</span>
-            <span style="color:var(--muted); font-size:0.9rem;">Markiert: ${markedCount} / 5</span>
-          </div>
-          ${docHtml}
-        </div>
-      </div>
+      ${partCHtml}
 
       <div style="margin-bottom:18px;">
         <button class="btn" id="btn-check">Teil A, B und C prüfen</button>
         <div class="feedback ${st.checked ? 'show ok' : ''}" id="abc-fb">
-          ${st.checked ? `Ergebnis: Teil A ${st.scoreA}/6 · Teil B ${st.scoreB}/6 · Teil C Fehlersuche ${st.scoreC}/8 (Gesamt: ${st.scoreA + st.scoreB + st.scoreC}/20). Korrigiere rot markierte Stellen gern noch einmal!` : ''}
+          ${st.checked ? `Ergebnis: Teil A ${st.scoreA}/6 · Teil B ${st.scoreB}/6 · Teil C Fehlersuche ${st.scoreC}/${maxC} (Gesamt: ${st.scoreA + st.scoreB + st.scoreC}/${12 + maxC}). Korrigiere rot markierte Stellen gern noch einmal!` : ''}
         </div>
       </div>
 
@@ -751,19 +979,112 @@
       });
     });
 
-    main.querySelectorAll('[data-doc]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const idx = Number(btn.dataset.doc);
-        st.docMarks[idx] = !st.docMarks[idx];
-        st.checked = false; saveState(); renderMain();
+    if (block.docMode === 'lines') {
+      main.querySelectorAll('[data-doc]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.doc);
+          st.docMarks[idx] = !st.docMarks[idx];
+          st.checked = false; saveState(); renderMain();
+        });
       });
-    });
+    } else {
+      const stage = document.getElementById('doc-stage');
+      let drawing = false;
+      let startX = 0, startY = 0;
+      let draftEl = null;
+
+      function getPctPos(e) {
+        const rect = stage.getBoundingClientRect();
+        const x = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+        const y = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+        return { x, y };
+      }
+
+      stage.addEventListener('pointerdown', e => {
+        if (e.target.closest('.mark-del')) return;
+        const warn = document.getElementById('box-warn');
+        if ((st.boxes || []).length >= 7) {
+          warn.className = 'feedback show bad';
+          warn.textContent = 'Maximal 7 Kästen erlaubt – lösche zuerst einen Kasten mit ×.';
+          return;
+        }
+        warn.className = 'feedback';
+        drawing = true;
+        const p = getPctPos(e);
+        startX = p.x; startY = p.y;
+        draftEl = document.createElement('div');
+        draftEl.className = 'mark-box draft';
+        draftEl.style.left = startX + '%';
+        draftEl.style.top = startY + '%';
+        stage.appendChild(draftEl);
+        stage.setPointerCapture(e.pointerId);
+      });
+
+      stage.addEventListener('pointermove', e => {
+        if (!drawing || !draftEl) return;
+        const p = getPctPos(e);
+        const x = Math.min(startX, p.x);
+        const y = Math.min(startY, p.y);
+        const w = Math.abs(p.x - startX);
+        const h = Math.abs(p.y - startY);
+        draftEl.style.left = x + '%';
+        draftEl.style.top = y + '%';
+        draftEl.style.width = w + '%';
+        draftEl.style.height = h + '%';
+      });
+
+      stage.addEventListener('pointerup', e => {
+        if (!drawing) return;
+        drawing = false;
+        const p = getPctPos(e);
+        if (draftEl) { draftEl.remove(); draftEl = null; }
+        const x = Math.min(startX, p.x);
+        const y = Math.min(startY, p.y);
+        const w = Math.abs(p.x - startX);
+        const h = Math.abs(p.y - startY);
+        const warn = document.getElementById('box-warn');
+
+        if (w < 4 || h < 2.5) return; // Versehentlicher Mini-Klick
+        if (w > 94 || h > 26 || (w * h) > 2200) {
+          warn.className = 'feedback show bad';
+          warn.textContent = 'Dieser Kasten ist viel zu groß! Markiere bitte gezielt nur die einzelne Fehlerstelle.';
+          return;
+        }
+        st.boxes = st.boxes || [];
+        st.boxes.push({ x: +x.toFixed(1), y: +y.toFixed(1), w: +w.toFixed(1), h: +h.toFixed(1) });
+        st.checked = false;
+        saveState();
+        renderMain();
+      });
+
+      main.querySelectorAll('[data-del-box]').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          const bi = Number(btn.dataset.delBox);
+          st.boxes.splice(bi, 1);
+          st.checked = false;
+          saveState();
+          renderMain();
+        });
+      });
+
+      document.getElementById('btn-clear-boxes').addEventListener('click', () => {
+        st.boxes = [];
+        st.checked = false;
+        saveState();
+        renderMain();
+      });
+    }
 
     document.getElementById('btn-check').addEventListener('click', () => {
       let sA = 0, sB = 0, sC = 0;
       block.matches.forEach((m, idx) => { if (st.match[idx] === m.answer) sA++; });
       block.clozeParts.forEach(p => { if (typeof p !== 'string' && st.cloze[p.gap] === p.answer) sB++; });
-      block.docLines.forEach((line, idx) => { if ((!!st.docMarks[idx]) === line.isError) sC++; });
+      if (block.docMode === 'lines') {
+        block.docLines.forEach((line, idx) => { if ((!!st.docMarks[idx]) === line.isError) sC++; });
+      } else {
+        sC = evaluateCanvasBoxes(block, st.boxes || []).score;
+      }
       st.scoreA = sA; st.scoreB = sB; st.scoreC = sC; st.checked = true;
       saveState(); renderMain();
     });
@@ -797,21 +1118,20 @@
         return;
       }
 
-      downloadResultCard(block, student, st.scoreA, st.scoreB, st.scoreC, txt1, txt2, txt3);
+      downloadResultCard(block, student, st.scoreA, st.scoreB, st.scoreC, maxC, txt1, txt2, txt3);
       st.exported = true; saveState();
       fb.className = 'feedback show ok';
       fb.textContent = 'Ergebniskarte (.png) wurde gespeichert! Lade sie jetzt direkt im Schulmanager hoch.';
     });
   }
 
-  function downloadResultCard(block, student, scoreA, scoreB, scoreC, txt1, txt2, txt3) {
+  function downloadResultCard(block, student, scoreA, scoreB, scoreC, maxC, txt1, txt2, txt3) {
     const c = document.createElement('canvas');
     c.width = 1100; c.height = 1220;
     const ctx = c.getContext('2d');
 
     ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 1100, 1220);
 
-    // Kopf
     ctx.fillStyle = '#1e3a8a'; ctx.fillRect(0, 0, 1100, 110);
     ctx.fillStyle = '#ffffff';
     ctx.font = 'bold 28px system-ui, sans-serif';
@@ -819,13 +1139,11 @@
     ctx.font = '20px system-ui, sans-serif';
     ctx.fillText(`Name: ${student}   |   Zeitpunkt: ${new Date().toLocaleString('de-DE')}`, 40, 86);
 
-    // Punkte
     ctx.fillStyle = '#dcfce7'; ctx.strokeStyle = '#15803d'; ctx.lineWidth = 3;
     ctx.fillRect(40, 134, 1020, 68); ctx.strokeRect(40, 134, 1020, 68);
     ctx.fillStyle = '#14532d'; ctx.font = 'bold 22px system-ui, sans-serif';
-    ctx.fillText(`A (Zuordnung): ${scoreA}/6  |  B (Lückentext): ${scoreB}/6  |  C (Fehlersuche): ${scoreC}/8  |  Gesamt: ${scoreA + scoreB + scoreC}/20`, 58, 177);
+    ctx.fillText(`A (Zuordnung): ${scoreA}/6  |  B (Lückentext): ${scoreB}/6  |  C (Fehlersuche): ${scoreC}/${maxC}  |  Gesamt: ${scoreA + scoreB + scoreC}/${12 + maxC}`, 54, 177);
 
-    // Antworten D1, D2, D3
     const boxes = [
       ['Antwort D1:', txt1, 224],
       ['Antwort D2:', txt2, 552],
