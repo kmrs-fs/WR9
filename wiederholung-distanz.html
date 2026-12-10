@@ -66,6 +66,19 @@
     font-size: 0.9rem;
   }
 
+  .back-link {
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.38);
+    color: #fff;
+    text-decoration: none;
+    padding: 7px 14px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    transition: background 0.15s;
+  }
+  .back-link:hover { background: rgba(255,255,255,0.28); }
+
   .layout {
     max-width: 1160px;
     margin: 22px auto;
@@ -323,7 +336,10 @@
 <body>
 
 <header>
-  <h1>Beruf &amp; Recht – Trainingszentrum</h1>
+  <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+    <a class="back-link" href="./index.html">← Zurück</a>
+    <h1>Beruf &amp; Recht – Trainingszentrum</h1>
+  </div>
   <div class="name-bar">
     <input type="text" id="student-name" placeholder="Dein Vor- und Nachname">
     <div class="pill" id="overall-progress">0 / 4 Blöcke erledigt</div>
